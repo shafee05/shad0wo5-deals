@@ -1,6 +1,146 @@
 {
   "deals": [
     {
+      "id": "2026-11-30-mh-hoodie",
+      "name": "Hooded Sweatshirt",
+      "brand": "Mast & Harbour",
+      "store": "Myntra",
+      "category": "Winter wear",
+      "price": 626,
+      "mrp": 1899,
+      "discount": 67,
+      "rating": "4.4 (1.2k)",
+      "image": "https://raw.githubusercontent.com/shafee05/shad0wo5-deals/main/images/deals-2026-11-30-mh-hoodie.jpg",
+      "buy": "https://myntr.it/jNPLr24",
+      "added": "2026-11-30"
+    },
+    {
+      "id": "2026-11-30-glitchez-hoodie",
+      "name": "Men Embroidered Relaxed Fit Hooded Sweatshirt",
+      "brand": "glitchez",
+      "store": "Myntra",
+      "category": "Winter wear",
+      "price": 1286,
+      "mrp": 3299,
+      "discount": 61,
+      "rating": "4.2 (198)",
+      "image": "https://raw.githubusercontent.com/shafee05/shad0wo5-deals/main/images/deals-2026-11-30-glitchez-hoodie.jpg",
+      "buy": "https://myntr.it/fcZ09GO",
+      "added": "2026-11-30"
+    },
+    {
+      "id": "2026-11-30-redtape-sneakers",
+      "name": "Men Colourblocked ETPU Sneakers",
+      "brand": "Red Tape",
+      "store": "Myntra",
+      "category": "Sneakers",
+      "price": 961,
+      "mrp": 7399,
+      "discount": 87,
+      "rating": "4.2 (10.8k)",
+      "image": "https://raw.githubusercontent.com/shafee05/shad0wo5-deals/main/images/deals-2026-11-30-redtape-sneakers.jpg",
+      "buy": "https://myntr.it/x4sgKc1",
+      "added": "2026-11-30"
+    },
+    {
+      "id": "2026-11-30-anayna-kurta",
+      "name": "Black & Orange Geometric Woven Design Cotton Anarkali Kurta with Trousers & Dupatta",
+      "brand": "anayna",
+      "store": "Myntra",
+      "category": "Ethnic wear",
+      "price": 1482,
+      "mrp": 4890,
+      "discount": 70,
+      "rating": "4.4 (47.4k)",
+      "image": "https://raw.githubusercontent.com/shafee05/shad0wo5-deals/main/images/deals-2026-11-30-anayna-kurta.jpg",
+      "buy": "https://myntr.it/ZstyH5l",
+      "added": "2026-11-30"
+    },
+    {
+      "id": "2026-11-30-timex-watch",
+      "name": "Men Bracelet Style Straps Analogue Watch TW00ZR413",
+      "brand": "Timex",
+      "store": "Myntra",
+      "category": "Watches & accessories",
+      "price": 1100,
+      "mrp": 2895,
+      "discount": 62,
+      "rating": "4.6 (2.8k)",
+      "image": "https://raw.githubusercontent.com/shafee05/shad0wo5-deals/main/images/deals-2026-11-30-timex-watch.jpg",
+      "buy": "https://myntr.it/3Jlc12U",
+      "added": "2026-11-30"
+    },
+    {
+      "id": "2026-11-30-soch-kurta",
+      "name": "Women Embroidery Kurta Set",
+      "brand": "SOCH",
+      "store": "AJIO",
+      "category": "Ethnic wear",
+      "price": 2049,
+      "mrp": 4998,
+      "discount": 59,
+      "rating": "4.1 (161)",
+      "image": "https://raw.githubusercontent.com/shafee05/shad0wo5-deals/main/images/deals-2026-11-30-soch-kurta.jpg",
+      "buy": "https://ajiio.in/cdgTwBu",
+      "added": "2026-11-30"
+    },
+    {
+      "id": "2026-11-30-aurelia-kurta",
+      "name": "Women Embroidered Straight Kurta with Palazzos & Dupatta",
+      "brand": "AURELIA",
+      "store": "AJIO",
+      "category": "Ethnic wear",
+      "price": 1740,
+      "mrp": 3999,
+      "discount": 56,
+      "rating": "3.8 (5)",
+      "image": "https://raw.githubusercontent.com/shafee05/shad0wo5-deals/main/images/deals-2026-11-30-aurelia-kurta.jpg",
+      "buy": "https://ajiio.in/oJ5pLe8",
+      "added": "2026-11-30"
+    },
+    {
+      "id": "2026-11-30-crestello-watch",
+      "name": "Men Analogue Watch with Deployant Clasp",
+      "brand": "Crestello",
+      "store": "AJIO",
+      "category": "Watches & accessories",
+      "price": 385,
+      "mrp": 1999,
+      "discount": 81,
+      "rating": "3.8 (77)",
+      "image": "https://raw.githubusercontent.com/shafee05/shad0wo5-deals/main/images/deals-2026-11-30-crestello-watch.jpg",
+      "buy": "https://ajiio.in/h0CvZNh",
+      "added": "2026-11-30"
+    },
+    {
+      "id": "2026-11-30-bellavita-perfume",
+      "name": "Set Of 2 Date & Senorita Eau De Parfum Set For Women",
+      "brand": "BELLA VITA LUXURY",
+      "store": "AJIO",
+      "category": "Beauty & fragrance",
+      "price": 202,
+      "mrp": 749,
+      "discount": 73,
+      "rating": "4.5 (117)",
+      "image": "https://raw.githubusercontent.com/shafee05/shad0wo5-deals/main/images/deals-2026-11-30-bellavita-perfume.jpg",
+      "buy": "https://ajiio.in/2aloN1D",
+      "added": "2026-11-30"
+    },
+    {
+      "id": "2026-11-30-homesake-decor",
+      "name": "Wall Wood Zedo Single Decorative Living Room Balcony",
+      "brand": "HOMESAKE",
+      "store": "AJIO",
+      "category": "Home decor",
+      "price": 500,
+      "mrp": 2000,
+      "discount": 75,
+      "rating": "3.8 (20)",
+      "image": "https://raw.githubusercontent.com/shafee05/shad0wo5-deals/main/images/deals-2026-11-30-homesake-decor.jpg",
+      "buy": "https://ajiio.in/GvRHluK",
+      "added": "2026-11-30"
+    },
+    {
       "added": "2026-11-27",
       "brand": "Reebok",
       "buy": "https://myntr.it/Xzr5hLT",
@@ -561,5 +701,5 @@
       "added": "2026-11-29"
     }
   ],
-  "updated": "2026-11-29"
+  "updated": "2026-11-30"
 }
