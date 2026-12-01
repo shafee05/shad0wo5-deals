@@ -1,6 +1,146 @@
 {
   "deals": [
     {
+      "id": "2026-12-01-nike-windrunner-jacket",
+      "name": "Hooded Sportswear Windrunner Jacket",
+      "brand": "Nike",
+      "store": "Myntra",
+      "category": "Winter wear",
+      "price": 2748,
+      "mrp": 5495,
+      "discount": 50,
+      "rating": "4.5 (126)",
+      "image": "https://raw.githubusercontent.com/shafee05/shad0wo5-deals/main/images/deals-2026-12-01-nike-windrunner-jacket.jpg",
+      "buy": "https://myntr.it/p3abYup",
+      "added": "2026-12-01"
+    },
+    {
+      "id": "2026-12-01-adidas-everydayz-sneakers",
+      "name": "Everydayz Men Casual Sneaker",
+      "brand": "ADIDAS",
+      "store": "Myntra",
+      "category": "Sneakers",
+      "price": 1599,
+      "mrp": 3999,
+      "discount": 60,
+      "rating": "4.5 (78)",
+      "image": "https://raw.githubusercontent.com/shafee05/shad0wo5-deals/main/images/deals-2026-12-01-adidas-everydayz-sneakers.jpg",
+      "buy": "https://myntr.it/n2t4s6a",
+      "added": "2026-12-01"
+    },
+    {
+      "id": "2026-12-01-libas-kurta-set",
+      "name": "Women Floral Embroidered Regular Sequinned Kurta with Trousers & With Dupatta",
+      "brand": "Libas",
+      "store": "Myntra",
+      "category": "Ethnic wear",
+      "price": 1998,
+      "mrp": 6499,
+      "discount": 69,
+      "rating": "4.5 (1.5k)",
+      "image": "https://raw.githubusercontent.com/shafee05/shad0wo5-deals/main/images/deals-2026-12-01-libas-kurta-set.jpg",
+      "buy": "https://myntr.it/WuDvOoq",
+      "added": "2026-12-01"
+    },
+    {
+      "id": "2026-12-01-giordano-watch",
+      "name": "Men Embellished Dial & Stainless Steel Straps Analogue Watch GZ-50137-33",
+      "brand": "GIORDANO",
+      "store": "Myntra",
+      "category": "Watches & accessories",
+      "price": 3298,
+      "mrp": 9950,
+      "discount": 67,
+      "rating": "4.5 (116)",
+      "image": "https://raw.githubusercontent.com/shafee05/shad0wo5-deals/main/images/deals-2026-12-01-giordano-watch.jpg",
+      "buy": "https://myntr.it/dBBRf2o",
+      "added": "2026-12-01"
+    },
+    {
+      "id": "2026-12-01-storyhome-bedsheet",
+      "name": "White Geometric Cotton 260 TC Super King Bedsheet with Pillow Covers - 106x106In",
+      "brand": "Story@home",
+      "store": "Myntra",
+      "category": "Home decor",
+      "price": 1352,
+      "mrp": 3999,
+      "discount": 66,
+      "rating": "4.4 (2.9k)",
+      "image": "https://raw.githubusercontent.com/shafee05/shad0wo5-deals/main/images/deals-2026-12-01-storyhome-bedsheet.jpg",
+      "buy": "https://myntr.it/hLcL9iV",
+      "added": "2026-12-01"
+    },
+    {
+      "id": "2026-12-01-gap-hoodie",
+      "name": "Men Brand Embroidered Regular Fit Hoodie",
+      "brand": "GAP",
+      "store": "AJIO",
+      "category": "Winter wear",
+      "price": 1300,
+      "mrp": 2599,
+      "discount": 50,
+      "rating": "3.5 (127)",
+      "image": "https://raw.githubusercontent.com/shafee05/shad0wo5-deals/main/images/deals-2026-12-01-gap-hoodie.jpg",
+      "buy": "https://ajiio.in/INkfUVj",
+      "added": "2026-12-01"
+    },
+    {
+      "id": "2026-12-01-uspolo-sneakers",
+      "name": "Men Hamet 2.0 Sneakers Shoes",
+      "brand": "U.S. Polo Assn.",
+      "store": "AJIO",
+      "category": "Sneakers",
+      "price": 1960,
+      "mrp": 3999,
+      "discount": 51,
+      "rating": "3.9 (205)",
+      "image": "https://raw.githubusercontent.com/shafee05/shad0wo5-deals/main/images/deals-2026-12-01-uspolo-sneakers.jpg",
+      "buy": "https://ajiio.in/k0myUg3",
+      "added": "2026-12-01"
+    },
+    {
+      "id": "2026-12-01-soch-kurta-set",
+      "name": "Women Embroidered 3-Piece Straight Kurta Set",
+      "brand": "SOCH",
+      "store": "AJIO",
+      "category": "Ethnic wear",
+      "price": 2479,
+      "mrp": 7998,
+      "discount": 69,
+      "rating": "3.8 (27)",
+      "image": "https://raw.githubusercontent.com/shafee05/shad0wo5-deals/main/images/deals-2026-12-01-soch-kurta-set.jpg",
+      "buy": "https://ajiio.in/afToKrn",
+      "added": "2026-12-01"
+    },
+    {
+      "id": "2026-12-01-johnplayers-puffer-jacket",
+      "name": "Men Quilted Slim Fit Puffer Jacket",
+      "brand": "JOHN PLAYERS",
+      "store": "AJIO",
+      "category": "Winter wear",
+      "price": 1400,
+      "mrp": 3999,
+      "discount": 65,
+      "rating": "3.9 (98)",
+      "image": "https://raw.githubusercontent.com/shafee05/shad0wo5-deals/main/images/deals-2026-12-01-johnplayers-puffer-jacket.jpg",
+      "buy": "https://ajiio.in/z00GSKC",
+      "added": "2026-12-01"
+    },
+    {
+      "id": "2026-12-01-jaipur-bedsheet",
+      "name": "150 GSM Floral Print Double Bedsheet with Pillow Covers",
+      "brand": "JAIPUR FABRIC",
+      "store": "AJIO",
+      "category": "Home decor",
+      "price": 600,
+      "mrp": 2999,
+      "discount": 80,
+      "rating": "4.0 (3.4k)",
+      "image": "https://raw.githubusercontent.com/shafee05/shad0wo5-deals/main/images/deals-2026-12-01-jaipur-bedsheet.jpg",
+      "buy": "https://ajiio.in/1i8ky6e",
+      "added": "2026-12-01"
+    },
+    {
       "id": "2026-11-30-mh-hoodie",
       "name": "Hooded Sweatshirt",
       "brand": "Mast & Harbour",
@@ -701,5 +841,5 @@
       "added": "2026-11-29"
     }
   ],
-  "updated": "2026-11-30"
+  "updated": "2026-12-01"
 }
