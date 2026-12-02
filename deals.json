@@ -1,6 +1,146 @@
 {
   "deals": [
     {
+      "id": "2026-12-02-decathlon-forclaz-puffer",
+      "name": "Forclaz - Men Black MT50 Quick Dry Trekking Puffer Jackets",
+      "brand": "Decathlon",
+      "store": "Myntra",
+      "category": "Winter wear",
+      "price": 999,
+      "mrp": 1699,
+      "discount": 41,
+      "rating": "4.5 (13.7k)",
+      "image": "https://raw.githubusercontent.com/shafee05/shad0wo5-deals/main/images/deals-2026-12-02-decathlon-forclaz-puffer.jpg",
+      "buy": "https://myntr.it/9lY9cFo",
+      "added": "2026-12-02"
+    },
+    {
+      "id": "2026-12-02-neemans-court-flex-sneaker",
+      "name": "Court Flex Sneaker For Men",
+      "brand": "NEEMANS",
+      "store": "Myntra",
+      "category": "Sneakers",
+      "price": 1007,
+      "mrp": 2099,
+      "discount": 52,
+      "rating": "4.4 (4.6k)",
+      "image": "https://raw.githubusercontent.com/shafee05/shad0wo5-deals/main/images/deals-2026-12-02-neemans-court-flex-sneaker.jpg",
+      "buy": "https://myntr.it/r6oYT1l",
+      "added": "2026-12-02"
+    },
+    {
+      "id": "2026-12-02-gosriki-kurta-set",
+      "name": "Women Ethnic Motifs Printed Regular Kurta with Trousers & With Dupatta",
+      "brand": "GoSriKi",
+      "store": "Myntra",
+      "category": "Ethnic wear",
+      "price": 782,
+      "mrp": 4345,
+      "discount": 82,
+      "rating": "4.1 (4.6k)",
+      "image": "https://raw.githubusercontent.com/shafee05/shad0wo5-deals/main/images/deals-2026-12-02-gosriki-kurta-set.jpg",
+      "buy": "https://myntr.it/9isDmto",
+      "added": "2026-12-02"
+    },
+    {
+      "id": "2026-12-02-mast-harbour-navy-watch",
+      "name": "Unisex Navy Blue Analogue Watch MFB-PN-LB-5075",
+      "brand": "Mast & Harbour",
+      "store": "Myntra",
+      "category": "Watches & accessories",
+      "price": 996,
+      "mrp": 3299,
+      "discount": 70,
+      "rating": "4.4 (331)",
+      "image": "https://raw.githubusercontent.com/shafee05/shad0wo5-deals/main/images/deals-2026-12-02-mast-harbour-navy-watch.jpg",
+      "buy": "https://myntr.it/Nsml7U8",
+      "added": "2026-12-02"
+    },
+    {
+      "id": "2026-12-02-nobero-fleece-hoodie",
+      "name": "Men Cotton Fleece Zip-Through Hooded Sweatshirt with Full Sleeves and Kangaroo Pockets",
+      "brand": "NOBERO",
+      "store": "Myntra",
+      "category": "Winter wear",
+      "price": 1379,
+      "mrp": 4599,
+      "discount": 70,
+      "rating": "4.3 (3k)",
+      "image": "https://raw.githubusercontent.com/shafee05/shad0wo5-deals/main/images/deals-2026-12-02-nobero-fleece-hoodie.jpg",
+      "buy": "https://myntr.it/dL884vo",
+      "added": "2026-12-02"
+    },
+    {
+      "id": "2026-12-02-puma-court-shatter-sneakers",
+      "name": "Court Shatter Low Sneakers",
+      "brand": "PUMA",
+      "store": "AJIO",
+      "category": "Sneakers",
+      "price": 2280,
+      "mrp": 5999,
+      "discount": 62,
+      "rating": "4.1 (1.9k)",
+      "image": "https://raw.githubusercontent.com/shafee05/shad0wo5-deals/main/images/deals-2026-12-02-puma-court-shatter-sneakers.jpg",
+      "buy": "https://ajiio.in/ty9vekF",
+      "added": "2026-12-02"
+    },
+    {
+      "id": "2026-12-02-gerua-libas-kurta-set",
+      "name": "Women Embellished 3-Piece Kurta Suit Set",
+      "brand": "Gerua By Libas",
+      "store": "AJIO",
+      "category": "Ethnic wear",
+      "price": 1500,
+      "mrp": 4999,
+      "discount": 70,
+      "rating": "4.3 (15)",
+      "image": "https://raw.githubusercontent.com/shafee05/shad0wo5-deals/main/images/deals-2026-12-02-gerua-libas-kurta-set.jpg",
+      "buy": "https://ajiio.in/dWN34sp",
+      "added": "2026-12-02"
+    },
+    {
+      "id": "2026-12-02-wrogn-zip-hoodie",
+      "name": "Men Zip-Front Relaxed Fit Hoodie",
+      "brand": "WROGN",
+      "store": "AJIO",
+      "category": "Winter wear",
+      "price": 1248,
+      "mrp": 2599,
+      "discount": 52,
+      "rating": "5.0 (5)",
+      "image": "https://raw.githubusercontent.com/shafee05/shad0wo5-deals/main/images/deals-2026-12-02-wrogn-zip-hoodie.jpg",
+      "buy": "https://ajiio.in/XxcjpNy",
+      "added": "2026-12-02"
+    },
+    {
+      "id": "2026-12-02-giordano-gz50132-watch",
+      "name": "Men Analogue Wrist Watch with Tang Buckle Closure-GZ-50132",
+      "brand": "GIORDANO",
+      "store": "AJIO",
+      "category": "Watches & accessories",
+      "price": 4292,
+      "mrp": 9990,
+      "discount": 57,
+      "rating": "5.0 (6)",
+      "image": "https://raw.githubusercontent.com/shafee05/shad0wo5-deals/main/images/deals-2026-12-02-giordano-gz50132-watch.jpg",
+      "buy": "https://ajiio.in/JNMaf9Y",
+      "added": "2026-12-02"
+    },
+    {
+      "id": "2026-12-02-us-polo-windcheater",
+      "name": "Men Regular Fit Zip-Front Windcheater Jacket",
+      "brand": "U.S. Polo Assn.",
+      "store": "AJIO",
+      "category": "Winter wear",
+      "price": 2600,
+      "mrp": 5199,
+      "discount": 50,
+      "rating": "5.0 (3)",
+      "image": "https://raw.githubusercontent.com/shafee05/shad0wo5-deals/main/images/deals-2026-12-02-us-polo-windcheater.jpg",
+      "buy": "https://ajiio.in/zji40FZ",
+      "added": "2026-12-02"
+    },
+    {
       "id": "2026-12-01-nike-windrunner-jacket",
       "name": "Hooded Sportswear Windrunner Jacket",
       "brand": "Nike",
@@ -841,5 +981,5 @@
       "added": "2026-11-29"
     }
   ],
-  "updated": "2026-12-01"
+  "updated": "2026-12-02"
 }
