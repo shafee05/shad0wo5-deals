@@ -5,116 +5,152 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shad0wo5 Deals — Best Deals, Updated Daily</title>
 <meta name="description" content="Handpicked trending deals on fashion, sneakers, ethnic wear, beauty and home decor from Myntra and AJIO. Updated every day.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
     --bg: #0b0b0e;
-    --surface: #16161b;
-    --surface-2: #1e1e25;
-    --border: #26262e;
-    --border-soft: #2e2e38;
-    --text: #f2f2f5;
-    --muted: #9a9aa5;
-    --faint: #6d6d78;
+    --glass: rgba(255, 255, 255, .045);
+    --glass-strong: rgba(255, 255, 255, .07);
+    --glass-border: rgba(255, 255, 255, .10);
+    --glass-border-soft: rgba(255, 255, 255, .07);
+    --text: #f5f2ea;
+    --muted: #b0adb3;
+    --faint: #7e7c85;
     --crimson: #e11a12;
     --crimson-hover: #f0281d;
-    --gold: #f5b301;
+    --crimson-deep: #b3120c;
+    --gold: #c9a227;
+    --gold-bright: #e8c96a;
+    --gold-soft: rgba(201, 162, 39, .14);
     --telegram: #229ed9;
+    --serif: "Cormorant", Georgia, "Times New Roman", serif;
+    --sans: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  html, body { overflow-x: hidden; }
+  body {
+    font-family: var(--sans);
+    background:
+      radial-gradient(900px 480px at 85% -10%, rgba(201, 162, 39, .10), transparent 60%),
+      radial-gradient(700px 420px at 8% -5%, rgba(225, 26, 18, .10), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
 
-  /* Sticky app bar */
-  .appbar { position: sticky; top: 0; z-index: 50; background: rgba(11, 11, 14, .92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); box-shadow: inset 0 2px 0 var(--crimson); }
+  /* Sticky glass app bar */
+  .appbar { position: sticky; top: 0; z-index: 50; background: rgba(11, 11, 14, .72); backdrop-filter: blur(20px) saturate(1.5); -webkit-backdrop-filter: blur(20px) saturate(1.5); border-bottom: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 rgba(201, 162, 39, .35), 0 12px 32px rgba(0, 0, 0, .35); }
   .appbar-inner { max-width: 1180px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
   .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; flex: 0 0 auto; }
-  .logo-mark { width: 34px; height: 34px; border-radius: 9px; background: var(--crimson); color: #fff; font-size: 19px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
-  .logo-name { font-size: 21px; font-weight: 800; letter-spacing: .2px; color: var(--text); white-space: nowrap; }
-  .logo-name span { color: var(--gold); }
+  .logo-mark { width: 36px; height: 36px; border-radius: 11px; background: linear-gradient(145deg, #f0281d, var(--crimson-deep)); color: #fff; font-family: var(--serif); font-size: 22px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(232, 201, 106, .55); box-shadow: 0 4px 14px rgba(225, 26, 18, .35); }
+  .logo-name { font-family: var(--serif); font-size: 27px; font-weight: 700; letter-spacing: .3px; color: var(--text); white-space: nowrap; }
+  .logo-name span { color: var(--gold-bright); font-style: italic; }
   .appbar-search { flex: 1 1 240px; max-width: 520px; margin: 0 auto; }
-  .appbar-search input[type="search"] { width: 100%; padding: 10px 14px 10px 38px; font-size: 14px; color: var(--text); background: var(--surface-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239a9aa5' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") no-repeat 12px center; border: 1px solid var(--border-soft); border-radius: 999px; outline: none; }
+  .appbar-search input[type="search"] { width: 100%; padding: 11px 14px 11px 40px; font-family: var(--sans); font-size: 14px; color: var(--text); background: var(--glass) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23b0adb3' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") no-repeat 13px center; border: 1px solid var(--glass-border); border-radius: 999px; outline: none; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease; }
   .appbar-search input[type="search"]::placeholder { color: var(--faint); }
-  .appbar-search input[type="search"]:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(245, 179, 1, .18); }
-  .tg { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; background: var(--telegram); color: #fff; border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; }
-  .tg:hover { background: #1b8bc2; }
+  .appbar-search input[type="search"]:focus { border-color: rgba(201, 162, 39, .65); box-shadow: 0 0 0 3px rgba(201, 162, 39, .18); background-color: rgba(255, 255, 255, .07); }
+  .tg { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; background: var(--telegram); color: #fff; border-radius: 999px; padding: 9px 15px; font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; box-shadow: 0 4px 14px rgba(34, 158, 217, .35); transition: background .2s ease, transform .15s ease; }
+  .tg:hover { background: #1b8bc2; transform: translateY(-1px); }
 
-  /* Subline under the bar */
-  .subline { max-width: 1180px; margin: 0 auto; padding: 16px 16px 0; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline; }
-  .subline p { font-size: 14px; color: var(--muted); }
-  .subline .updated { font-size: 12px; font-weight: 600; color: var(--gold); background: rgba(245, 179, 1, .1); border: 1px solid rgba(245, 179, 1, .3); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+  /* Hero strip */
+  .hero { max-width: 1180px; margin: 0 auto; padding: 36px 16px 6px; }
+  .hero h1 { font-family: var(--serif); font-size: clamp(30px, 4.6vw, 46px); font-weight: 600; line-height: 1.12; letter-spacing: .2px; }
+  .hero h1 em { color: var(--gold-bright); font-style: italic; }
+  .hero p { margin-top: 10px; font-size: 15px; color: var(--muted); max-width: 640px; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; }
+  .updated { font-size: 12px; font-weight: 600; letter-spacing: .04em; color: var(--gold-bright); background: var(--gold-soft); border: 1px solid rgba(201, 162, 39, .35); border-radius: 999px; padding: 5px 12px; white-space: nowrap; }
+  .count { font-size: 14px; color: var(--muted); white-space: nowrap; }
+  .count b { color: var(--text); font-weight: 700; }
 
   .wrap { max-width: 1180px; margin: 0 auto; padding: 14px 16px 40px; }
-  .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 4px 0 12px; }
-  .count { font-size: 14px; color: var(--muted); white-space: nowrap; }
-  .count b { color: var(--text); }
-  .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px; scrollbar-width: none; -ms-overflow-style: none; }
-  .chips::-webkit-scrollbar { display: none; }
-  .chip { flex: 0 0 auto; border: 1px solid var(--border-soft); background: var(--surface); color: var(--text); border-radius: 999px; padding: 8px 15px; font-size: 13px; font-weight: 600; cursor: pointer; }
-  .chip:hover { border-color: #3d3d48; }
-  .chip.active { background: var(--crimson); color: #fff; border-color: var(--crimson); }
 
+  /* Category toggles — proper toggle buttons */
+  .chips { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 10px; margin-bottom: 18px; scrollbar-width: none; -ms-overflow-style: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: 0 0 auto; min-height: 44px; border: 1px solid var(--glass-border); background: var(--glass); color: var(--muted); border-radius: 999px; padding: 10px 18px; font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: .02em; cursor: pointer; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: background .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .15s ease; }
+  .chip:hover { border-color: rgba(255, 255, 255, .22); color: var(--text); }
+  .chip.active { background: var(--crimson); color: #fff; border-color: var(--crimson); box-shadow: 0 6px 18px rgba(225, 26, 18, .4); }
+  .chip:active { transform: scale(.97); }
+
+  /* Product grid — liquid glass cards */
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
-  .card:hover { transform: translateY(-2px); border-color: #3d3d48; box-shadow: 0 10px 26px rgba(0, 0, 0, .5); }
-  .card .img { position: relative; aspect-ratio: 4 / 5; background: var(--surface-2); overflow: hidden; }
+  .card { background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02)); border: 1px solid var(--glass-border); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 8px 28px rgba(0, 0, 0, .4); transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+  .card:hover { transform: translateY(-3px); border-color: rgba(201, 162, 39, .45); box-shadow: 0 16px 36px rgba(0, 0, 0, .55), 0 0 0 1px rgba(201, 162, 39, .12); }
+  .card .img { position: relative; aspect-ratio: 4 / 5; background: var(--glass-strong); overflow: hidden; }
   .card .img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .card .off { position: absolute; top: 10px; left: 10px; background: var(--crimson); color: #fff; font-size: 13px; font-weight: 800; padding: 4px 9px; border-radius: 7px; }
-  .card .added { position: absolute; top: 10px; right: 10px; background: rgba(0, 0, 0, .72); color: #fff; font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 7px; }
-  .card .body { padding: 14px 14px 16px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
-  .card .brand { font-size: 12px; font-weight: 700; color: var(--muted); }
-  .card .brand .store { color: var(--faint); font-weight: 600; }
+  .card .off { position: absolute; top: 10px; left: 10px; background: var(--crimson); color: #fff; font-size: 13px; font-weight: 800; padding: 4px 9px; border-radius: 7px; box-shadow: 0 4px 12px rgba(225, 26, 18, .4); }
+  .card .added { position: absolute; top: 10px; right: 10px; background: rgba(0, 0, 0, .72); color: #fff; font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 7px; backdrop-filter: blur(6px); }
+  .card .body { padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+  .card .brand { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+  .card .brand .store { color: var(--faint); font-weight: 600; text-transform: none; letter-spacing: 0; }
   .card .name { font-size: 15px; font-weight: 600; line-height: 1.35; color: var(--text); }
   .card .meta { font-size: 13px; color: var(--muted); }
-  .card .rating { font-size: 13px; font-weight: 700; color: var(--gold); }
-  .card .price { margin-top: 4px; font-size: 19px; font-weight: 800; color: var(--text); }
-  .card .price s { font-size: 13px; font-weight: 400; color: var(--faint); margin-left: 6px; }
-  .card .buy { margin-top: 10px; display: block; text-align: center; background: var(--crimson); color: #fff; font-weight: 700; font-size: 15px; padding: 11px; border-radius: 10px; text-decoration: none; }
-  .card .buy:hover { background: var(--crimson-hover); }
+  .card .rating { font-size: 13px; font-weight: 700; color: var(--gold-bright); letter-spacing: .03em; }
+  .card .price { margin-top: 4px; font-family: var(--serif); font-size: 24px; font-weight: 700; color: var(--text); }
+  .card .price s { font-family: var(--sans); font-size: 13px; font-weight: 400; color: var(--faint); margin-left: 6px; }
+  .card .buy { margin-top: 12px; display: block; text-align: center; background: var(--crimson); color: #fff; font-weight: 700; font-size: 15px; letter-spacing: .02em; padding: 12px; border-radius: 12px; text-decoration: none; box-shadow: 0 6px 16px rgba(225, 26, 18, .35); transition: background .2s ease, transform .15s ease, box-shadow .2s ease; cursor: pointer; }
+  .card .buy:hover { background: var(--crimson-hover); transform: translateY(-1px); box-shadow: 0 10px 22px rgba(225, 26, 18, .45); }
+  .card .buy:active { transform: scale(.98); }
   .empty { text-align: center; color: var(--muted); padding: 40px 0; grid-column: 1 / -1; }
 
-  /* Combo deals */
-  .combo-section { margin: 2px 0 24px; }
-  .combo-title { font-size: 20px; font-weight: 800; }
-  .combo-sub { font-size: 13px; color: var(--muted); margin: 2px 0 12px; }
+  /* Combo deals — featured glass section */
+  .combo-section { margin: 6px 0 28px; }
+  .combo-title { font-family: var(--serif); font-size: clamp(24px, 3.4vw, 32px); font-weight: 700; line-height: 1.15; }
+  .combo-sub { font-size: 14px; color: var(--muted); margin: 4px 0 16px; }
   .combo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
-  .combo-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
-  .combo-card:hover { transform: translateY(-2px); border-color: #3d3d48; box-shadow: 0 10px 26px rgba(0, 0, 0, .5); }
-  .combo-head { display: flex; align-items: center; gap: 8px; padding: 12px 14px 0; }
-  .combo-tag { background: var(--gold); color: #141414; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 6px; }
+  .combo-card { background: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .025)); border: 1px solid var(--glass-border); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 10px 30px rgba(0, 0, 0, .45); transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+  .combo-card:hover { transform: translateY(-3px); border-color: rgba(201, 162, 39, .45); box-shadow: 0 16px 38px rgba(0, 0, 0, .55), 0 0 0 1px rgba(201, 162, 39, .12); }
+  .combo-head { display: flex; align-items: center; gap: 8px; padding: 14px 16px 0; }
+  .combo-tag { background: var(--gold); color: #141414; font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; padding: 4px 9px; border-radius: 6px; }
   .combo-head-sub { font-size: 12px; font-weight: 600; color: var(--muted); }
   .combo-imgs { display: flex; padding: 12px 14px 0; }
-  .combo-img { position: relative; flex: 1 1 0; aspect-ratio: 4 / 5; background: var(--surface-2); border-radius: 10px; overflow: hidden; }
+  .combo-img { position: relative; flex: 1 1 0; aspect-ratio: 4 / 5; background: var(--glass-strong); border-radius: 12px; overflow: hidden; }
   .combo-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .combo-img .off { position: absolute; top: 8px; left: 8px; background: var(--crimson); color: #fff; font-size: 12px; font-weight: 800; padding: 3px 8px; border-radius: 6px; }
-  .combo-plus { flex: 0 0 auto; align-self: center; font-size: 22px; font-weight: 800; color: var(--gold); padding: 0 8px; }
-  .combo-hero { position: relative; aspect-ratio: 4 / 5; background: var(--surface-2); overflow: hidden; }
+  .combo-plus { flex: 0 0 auto; align-self: center; font-family: var(--serif); font-size: 26px; font-weight: 700; color: var(--gold-bright); padding: 0 8px; }
+  .combo-hero { position: relative; aspect-ratio: 4 / 5; background: var(--glass-strong); overflow: hidden; }
   .combo-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .combo-imgs[hidden] { display: none; }
-  .combo-items { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px 14px 0; flex: 1; }
+  .combo-items { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px 16px 0; flex: 1; }
   .combo-item { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-  .combo-item .brand { font-size: 11px; font-weight: 700; color: var(--muted); }
-  .combo-item .brand .store { color: var(--faint); font-weight: 600; }
+  .combo-item .brand { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+  .combo-item .brand .store { color: var(--faint); font-weight: 600; text-transform: none; letter-spacing: 0; }
   .combo-item .name { font-size: 13px; font-weight: 600; line-height: 1.35; color: var(--text); }
-  .combo-item .price { font-size: 16px; font-weight: 800; color: var(--text); }
-  .combo-item .price s { font-size: 12px; font-weight: 400; color: var(--faint); margin-left: 4px; }
-  .combo-item .buy { margin-top: auto; display: block; text-align: center; background: var(--crimson); color: #fff; font-weight: 700; font-size: 13px; padding: 9px; border-radius: 9px; text-decoration: none; }
-  .combo-item .buy:hover { background: var(--crimson-hover); }
-  .combo-total { margin: 12px 14px 14px; padding: 10px 12px; background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: 10px; font-size: 13px; color: var(--muted); text-align: center; }
-  .combo-total b { color: var(--gold); }
+  .combo-item .price { font-family: var(--serif); font-size: 20px; font-weight: 700; color: var(--text); }
+  .combo-item .price s { font-family: var(--sans); font-size: 12px; font-weight: 400; color: var(--faint); margin-left: 4px; }
+  .combo-item .buy { margin-top: auto; display: block; text-align: center; background: var(--crimson); color: #fff; font-weight: 700; font-size: 13px; letter-spacing: .02em; padding: 11px; border-radius: 10px; text-decoration: none; box-shadow: 0 5px 14px rgba(225, 26, 18, .35); transition: background .2s ease, transform .15s ease, box-shadow .2s ease; cursor: pointer; }
+  .combo-item .buy:hover { background: var(--crimson-hover); transform: translateY(-1px); }
+  .combo-item .buy:active { transform: scale(.98); }
+  .combo-total { margin: 14px 16px 16px; padding: 11px 12px; background: var(--glass); border: 1px solid var(--glass-border); border-radius: 12px; font-size: 13px; color: var(--muted); text-align: center; }
+  .combo-total b { color: var(--gold-bright); font-family: var(--serif); font-size: 16px; }
 
-  footer { border-top: 1px solid var(--border); margin-top: 8px; }
+  footer { border-top: 1px solid var(--glass-border); margin-top: 8px; }
   footer .foot-inner { max-width: 1180px; margin: 0 auto; padding: 24px 16px 36px; text-align: center; font-size: 12px; color: var(--faint); line-height: 1.7; }
   footer a { color: var(--muted); }
 
-  @media (max-width: 640px) {
+  @media (max-width: 1024px) {
+    .wrap { padding: 12px 16px 36px; }
+  }
+  @media (max-width: 768px) {
     .appbar-inner { gap: 10px; }
     .appbar-search { order: 3; flex: 1 1 100%; max-width: none; margin: 0; }
-    .logo-name { font-size: 19px; }
-    .tg { padding: 7px 12px; }
+    .hero { padding: 26px 16px 4px; }
+  }
+  @media (max-width: 640px) {
+    .logo-name { font-size: 23px; }
+    .tg { padding: 8px 12px; }
     .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
-    .card .body { padding: 10px 10px 12px; }
+    .card .body { padding: 12px 12px 14px; }
     .card .name { font-size: 13px; }
-    .card .price { font-size: 16px; }
+    .card .price { font-size: 20px; }
     .combo-items { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
   }
 </style>
 </head>
@@ -131,14 +167,15 @@
     <a class="tg" href="https://t.me/sales_n_deals" target="_blank" rel="noopener">Telegram: SALES N DEALS</a>
   </div>
 </header>
-<div class="subline">
-  <p>Handpicked trending deals, checked on the store pages and updated every day.</p>
-  <span class="updated" id="updated">Updated —</span>
-</div>
-<main class="wrap">
-  <div class="toolbar">
+<section class="hero">
+  <h1>Handpicked deals, <em>updated daily.</em></h1>
+  <p>Trending fashion, sneakers, ethnic wear, beauty and home decor from Myntra and AJIO — every price checked on the store pages.</p>
+  <div class="hero-meta">
+    <span class="updated" id="updated">Updated —</span>
     <span class="count" id="count"></span>
   </div>
+</section>
+<main class="wrap">
   <div class="chips" id="chips"></div>
   <section class="combo-section" id="combo-section"></section>
   <div class="grid" id="grid"></div>
@@ -332,7 +369,7 @@ function render(updated) {
   var cats = ["All"];
   allDeals.forEach(function (d) { if (d.category && cats.indexOf(d.category) === -1) cats.push(d.category); });
   document.getElementById("chips").innerHTML = cats.map(function (c) {
-    return '<button class="chip' + (c === activeCat ? " active" : "") + '" data-cat="' + esc(c) + '">' + esc(c) + "</button>";
+    return '<button class="chip' + (c === activeCat ? " active" : "") + '" data-cat="' + esc(c) + '" aria-pressed="' + (c === activeCat) + '">' + esc(c) + "</button>";
   }).join("");
   var q = query.trim().toLowerCase();
   var list = allDeals.filter(function (d) {
