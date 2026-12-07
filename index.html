@@ -17,6 +17,14 @@
 <meta name="twitter:title" content="Shad0wo5 Deals — Best Deals, Updated Daily">
 <meta name="twitter:description" content="Handpicked deals on fashion, sneakers, ethnic wear, beauty and home decor from Myntra and AJIO. Updated every day.">
 <meta name="twitter:image" content="https://shafee05.github.io/shad0wo5-deals/og-image.jpg">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E3K0GQ63X7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-E3K0GQ63X7');
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -470,7 +478,7 @@ function renderCombos(combos) {
           + '<div class="brand">' + esc(d.brand) + ' <span class="store">· ' + esc(d.store) + "</span></div>"
           + '<div class="name">' + esc(displayName(d)) + "</div>"
           + '<div class="price">' + fmt(d.price) + " <s>" + fmt(d.mrp) + "</s></div>"
-          + '<a class="buy" href="' + esc(d.buy) + '" target="_blank" rel="sponsored noopener">Buy on ' + esc(d.store) + "</a></div>";
+          + '<a class="buy" data-track="combo_buy" data-product="' + esc(d.name) + '" data-brand="' + esc(d.brand) + '" data-store="' + esc(d.store) + '" data-category="' + esc(d.category || "") + '" data-price="' + esc(d.price) + '" href="' + esc(d.buy) + '" target="_blank" rel="sponsored noopener">Buy on ' + esc(d.store) + "</a></div>";
       }
       return '<article class="combo-card">'
         + '<div class="combo-head"><span class="combo-tag">Combo</span><span class="combo-head-sub">Complete the look</span></div>'
@@ -549,7 +557,7 @@ function render(updated) {
       + (added ? '<div class="added-line">' + esc(added) + "</div>" : "") + rating
       + '<div class="price">' + fmt(d.price) + " <s>" + fmt(d.mrp) + "</s></div>"
       + (save > 0 ? '<div class="save' + (save >= 1000 ? " save--big" : "") + '">You save ' + fmt(save) + "</div>" : "")
-      + '<a class="buy" href="' + esc(d.buy) + '" target="_blank" rel="sponsored noopener">Buy on ' + esc(d.store) + "</a>"
+      + '<a class="buy" data-track="deal_buy" data-product="' + esc(d.name) + '" data-brand="' + esc(d.brand) + '" data-store="' + esc(d.store) + '" data-category="' + esc(d.category || "") + '" data-price="' + esc(d.price) + '" href="' + esc(d.buy) + '" target="_blank" rel="sponsored noopener">Buy on ' + esc(d.store) + "</a>"
       + "</div></article>";
   }).join("");
 }
@@ -607,6 +615,40 @@ function applyFeed(feed) {
   }
   render(window.__UPDATED__);
 }
+function dealsTrack(name, params) {
+  try { if (window.gtag) gtag("event", name, params || {}); } catch (e) {}
+}
+document.addEventListener("click", function (e) {
+  var buy = e.target.closest(".buy");
+  if (buy) {
+    dealsTrack(buy.getAttribute("data-track") || "deal_buy", {
+      product_name: buy.getAttribute("data-product") || "",
+      brand: buy.getAttribute("data-brand") || "",
+      store: buy.getAttribute("data-store") || "",
+      category: buy.getAttribute("data-category") || "",
+      price: Number(buy.getAttribute("data-price")) || 0,
+      link_url: buy.href
+    });
+    return;
+  }
+  var chip = e.target.closest(".chip");
+  if (chip) { dealsTrack("category_click", { category: chip.getAttribute("data-cat") || "" }); return; }
+  var storeBtn = e.target.closest(".store-btn");
+  if (storeBtn) { dealsTrack("store_filter_click", { store: storeBtn.getAttribute("data-store") || "" }); return; }
+  var tg = e.target.closest(".tg");
+  if (tg) { dealsTrack("telegram_click", { link_url: tg.href }); return; }
+  if (e.target.closest(".clear-search")) { dealsTrack("clear_search_click", {}); }
+});
+document.getElementById("sortSel").addEventListener("change", function (e) {
+  dealsTrack("sort_change", { sort_by: e.target.value });
+});
+var searchTrackTimer = null;
+document.getElementById("search").addEventListener("input", function (e) {
+  clearTimeout(searchTrackTimer);
+  var q = e.target.value.trim();
+  if (!q) return;
+  searchTrackTimer = setTimeout(function () { dealsTrack("search_use", { search_term: q }); }, 800);
+});
 fetch("deals.json?t=" + Date.now(), { cache: "no-store" })
   .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
   .then(applyFeed)
