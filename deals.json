@@ -1,6 +1,146 @@
 {
   "deals": [
     {
+      "id": "2026-12-12-hrx-men-black-red-striped-slip-on-sneakers",
+      "name": "HRX by Hrithik Roshan Men Black & Red Striped Contrast Sole Slip On Sneakers",
+      "brand": "HRX by Hrithik Roshan",
+      "store": "Myntra",
+      "category": "Sneakers",
+      "price": 546,
+      "mrp": 3699,
+      "discount": 85,
+      "rating": "4.0 (623)",
+      "image": "images/deals-2026-12-12-hrx-men-black-red-striped-slip-on-sneakers.jpg",
+      "buy": "https://myntr.it/ium1Puq",
+      "added": "2026-12-12"
+    },
+    {
+      "id": "2026-12-12-mini-wesst-oversized-quilted-structured-tote-bag",
+      "name": "MINI WESST Oversized Quilted Structured Tote Bag",
+      "brand": "MINI WESST",
+      "store": "Myntra",
+      "category": "Bags",
+      "price": 1575,
+      "mrp": 3300,
+      "discount": 52,
+      "rating": "4.4 (7.3k)",
+      "image": "images/deals-2026-12-12-mini-wesst-oversized-quilted-structured-tote-bag.jpg",
+      "buy": "https://myntr.it/iQG5Hwt",
+      "added": "2026-12-12"
+    },
+    {
+      "id": "2026-12-12-sassafras-basics-women-wide-leg-high-rise-jeans",
+      "name": "SASSAFRAS BASICS Women Comfort Wide Leg High-Rise Jeans",
+      "brand": "SASSAFRAS BASICS",
+      "store": "Myntra",
+      "category": "Jeans",
+      "price": 972,
+      "mrp": 2498,
+      "discount": 61,
+      "rating": "4.2 (3.6k)",
+      "image": "images/deals-2026-12-12-sassafras-basics-women-wide-leg-high-rise-jeans.jpg",
+      "buy": "https://myntr.it/L6SUcrw",
+      "added": "2026-12-12"
+    },
+    {
+      "id": "2026-12-12-jompers-men-embroidered-printed-short-kurta",
+      "name": "Jompers Men Embroidered & Printed Short Kurta",
+      "brand": "Jompers",
+      "store": "Myntra",
+      "category": "Ethnic wear",
+      "price": 871,
+      "mrp": 1999,
+      "discount": 56,
+      "rating": "4.2 (3.9k)",
+      "image": "images/deals-2026-12-12-jompers-men-embroidered-printed-short-kurta.jpg",
+      "buy": "https://myntr.it/03WqlA5",
+      "added": "2026-12-12"
+    },
+    {
+      "id": "2026-12-12-beardo-alpha-leather-perfume-elixir-30ml",
+      "name": "BEARDO Alpha Leather Perfume Elixir - 30 ml",
+      "brand": "BEARDO",
+      "store": "Myntra",
+      "category": "Beauty & fragrance",
+      "price": 341,
+      "mrp": 899,
+      "discount": 62,
+      "rating": "4.1 (236)",
+      "image": "images/deals-2026-12-12-beardo-alpha-leather-perfume-elixir-30ml.jpg",
+      "buy": "https://myntr.it/6yZfPlF",
+      "added": "2026-12-12"
+    },
+    {
+      "id": "2026-12-12-bella-vita-luxury-date-glam-perfume-set-women",
+      "name": "BELLA VITA LUXURY Set Of 2 Date & Glam Eau De Parfum Set For Women",
+      "brand": "BELLA VITA LUXURY",
+      "store": "AJIO",
+      "category": "Beauty & fragrance",
+      "price": 195,
+      "mrp": 848,
+      "discount": 77,
+      "rating": "4.4 (55)",
+      "image": "images/deals-2026-12-12-bella-vita-luxury-date-glam-perfume-set-women.jpg",
+      "buy": "https://ajiio.in/fuon60R",
+      "added": "2026-12-12"
+    },
+    {
+      "id": "2026-12-12-dnmx-men-all-over-print-hoodie-jet-black",
+      "name": "DNMX Men All-Over Print Regular Fit Hoodie (Jet Black)",
+      "brand": "DNMX",
+      "store": "AJIO",
+      "category": "Winter wear",
+      "price": 394,
+      "mrp": 1312,
+      "discount": 70,
+      "rating": "4.3 (100)",
+      "image": "images/deals-2026-12-12-dnmx-men-all-over-print-hoodie-jet-black.jpg",
+      "buy": "https://ajiio.in/fbztsg9",
+      "added": "2026-12-12"
+    },
+    {
+      "id": "2026-12-12-lakme-forever-matte-lipstick-red-aurora",
+      "name": "LAKME Forever Matte Lipstick Made with French Rose Oil Extracts - Red Aurora",
+      "brand": "LAKME",
+      "store": "AJIO",
+      "category": "Beauty & skincare",
+      "price": 131,
+      "mrp": 375,
+      "discount": 65,
+      "rating": "4.0 (603)",
+      "image": "images/deals-2026-12-12-lakme-forever-matte-lipstick-red-aurora.jpg",
+      "buy": "https://ajiio.in/1TudvCX",
+      "added": "2026-12-12"
+    },
+    {
+      "id": "2026-12-12-avaasa-women-embroidered-straight-kurta-petrol",
+      "name": "AVAASA MIX N' MATCH Women Embroidered Straight Kurta (Petrol)",
+      "brand": "AVAASA MIX N' MATCH",
+      "store": "AJIO",
+      "category": "Ethnic wear",
+      "price": 305,
+      "mrp": 599,
+      "discount": 49,
+      "rating": "4.4 (69)",
+      "image": "images/deals-2026-12-12-avaasa-women-embroidered-straight-kurta-petrol.jpg",
+      "buy": "https://ajiio.in/XzGrIqC",
+      "added": "2026-12-12"
+    },
+    {
+      "id": "2026-12-12-fusion-women-floral-print-tiered-dress-pink",
+      "name": "FUSION Women Floral Print Tiered Dress (Pink)",
+      "brand": "FUSION",
+      "store": "AJIO",
+      "category": "Dresses",
+      "price": 764,
+      "mrp": 1499,
+      "discount": 49,
+      "rating": "4.3 (52)",
+      "image": "images/deals-2026-12-12-fusion-women-floral-print-tiered-dress-pink.jpg",
+      "buy": "https://ajiio.in/v25Krk9",
+      "added": "2026-12-12"
+    },
+    {
       "id": "2026-12-09-hrx-men-textile-running-shoes-navy",
       "name": "HRX by Hrithik Roshan Men Navy Textile Running Shoes",
       "brand": "HRX by Hrithik Roshan",
@@ -1303,5 +1443,5 @@
       "added": "2026-12-10"
     }
   ],
-  "updated": "2026-12-10"
+  "updated": "2026-12-12"
 }
