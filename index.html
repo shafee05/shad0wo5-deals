@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
 <script>(function(){try{var t=localStorage.getItem("deals-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <title>SHAD0WO5 Deals — This Week’s Best Deals</title>
 <meta name="description" content="Daily researched Myntra and AJIO deals with weekly Top 5 picks, ranked by discount, price and ratings.">
@@ -603,12 +604,6 @@ document.getElementById("chips").addEventListener("click", function (e) {
   if (!b) return;
   activeCat = b.getAttribute("data-cat");
   render(window.__UPDATED__);
-  var bar = document.getElementById("loadBar");
-  if (bar) { bar.classList.add("done"); setTimeout(function () { bar.remove(); }, 500); }
-  ["topPicks", "combo-section", "grid"].forEach(function (id) {
-    var el = document.getElementById(id);
-    if (el) { el.setAttribute("aria-busy", "false"); el.classList.add("loaded-in"); }
-  });
 });
 document.getElementById("search").addEventListener("input", function (e) {
   query = e.target.value;
@@ -657,6 +652,12 @@ function applyFeed(feed) {
     currentCombos = FALLBACK_COMBOS;
   }
   render(window.__UPDATED__);
+  var bar = document.getElementById("loadBar");
+  if (bar) { bar.classList.add("done"); setTimeout(function () { bar.remove(); }, 500); }
+  ["topPicks", "combo-section", "grid"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) { el.setAttribute("aria-busy", "false"); el.classList.add("loaded-in"); }
+  });
 }
 (function () {
   var btn = document.getElementById("themeToggle");
