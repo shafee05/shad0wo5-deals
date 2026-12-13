@@ -1,6 +1,146 @@
 {
   "deals": [
     {
+      "id": "2026-12-13-hrx-men-mesh-running-shoes",
+      "name": "HRX by Hrithik Roshan Men Mesh Running Shoes",
+      "brand": "HRX by Hrithik Roshan",
+      "store": "Myntra",
+      "category": "Sneakers",
+      "price": 893,
+      "mrp": 4999,
+      "discount": 82,
+      "rating": "4.2 (5.2k)",
+      "image": "images/deals-2026-12-13-hrx-men-mesh-running-shoes.jpg",
+      "buy": "https://myntr.it/7mPw5s4",
+      "added": "2026-12-13"
+    },
+    {
+      "id": "2026-12-13-stylecast-men-typography-denim-jacket",
+      "name": "StyleCast Men Typography Casual Denim Jacket",
+      "brand": "StyleCast",
+      "store": "Myntra",
+      "category": "Winter wear",
+      "price": 1572,
+      "mrp": 4249,
+      "discount": 63,
+      "rating": "4.2 (738)",
+      "image": "images/deals-2026-12-13-stylecast-men-typography-denim-jacket.jpg",
+      "buy": "https://myntr.it/UeonT56",
+      "added": "2026-12-13"
+    },
+    {
+      "id": "2026-12-13-mokosh-silk-embroidered-anarkali-kurta-set",
+      "name": "MOKOSH Women Silk Embroidered Anarkali Kurta and Pant with Dupatta Set",
+      "brand": "MOKOSH",
+      "store": "Myntra",
+      "category": "Ethnic wear",
+      "price": 1775,
+      "mrp": 4999,
+      "discount": 64,
+      "rating": "4.5 (3.3k)",
+      "image": "images/deals-2026-12-13-mokosh-silk-embroidered-anarkali-kurta-set.jpg",
+      "buy": "https://myntr.it/XXomhPT",
+      "added": "2026-12-13"
+    },
+    {
+      "id": "2026-12-13-glitchez-women-light-fade-regular-jeans",
+      "name": "glitchez Women Light Fade Regular Jeans",
+      "brand": "glitchez",
+      "store": "Myntra",
+      "category": "Jeans",
+      "price": 599,
+      "mrp": 1999,
+      "discount": 70,
+      "rating": "4.3 (776)",
+      "image": "images/deals-2026-12-13-glitchez-women-light-fade-regular-jeans.jpg",
+      "buy": "https://myntr.it/r6paGpl",
+      "added": "2026-12-13"
+    },
+    {
+      "id": "2026-12-13-denver-hamilton-deodorant-180ml",
+      "name": "Denver Men Hamilton Deodorant 180 ml",
+      "brand": "Denver",
+      "store": "Myntra",
+      "category": "Beauty & fragrance",
+      "price": 140,
+      "mrp": 320,
+      "discount": 56,
+      "rating": "4.5 (50.4k)",
+      "image": "images/deals-2026-12-13-denver-hamilton-deodorant-180ml.jpg",
+      "buy": "https://myntr.it/BlaEH5N",
+      "added": "2026-12-13"
+    },
+    {
+      "id": "2026-12-13-red-tape-men-round-toe-lace-up-sneakers-grey",
+      "name": "RED TAPE Men Round Toe Lace-Up Sneakers (Grey)",
+      "brand": "RED TAPE",
+      "store": "AJIO",
+      "category": "Sneakers",
+      "price": 1022,
+      "mrp": 7299,
+      "discount": 86,
+      "rating": "4.0 (80)",
+      "image": "images/deals-2026-12-13-red-tape-men-round-toe-lace-up-sneakers-grey.jpg",
+      "buy": "https://ajiio.in/8M074yP",
+      "added": "2026-12-13"
+    },
+    {
+      "id": "2026-12-13-lakme-9-to-5-powerplay-burgundy-passion-lipstick",
+      "name": "LAKME 9 to 5 Powerplay Priming Matte Lipstick - Burgundy Passion",
+      "brand": "LAKME",
+      "store": "AJIO",
+      "category": "Makeup",
+      "price": 228,
+      "mrp": 650,
+      "discount": 65,
+      "rating": "4.1 (359)",
+      "image": "images/deals-2026-12-13-lakme-9-to-5-powerplay-burgundy-passion-lipstick.jpg",
+      "buy": "https://ajiio.in/elwV1a5",
+      "added": "2026-12-13"
+    },
+    {
+      "id": "2026-12-13-wild-stone-hydra-energy-eau-de-parfum",
+      "name": "WILD STONE Hydra Energy Eau De Parfum (100 ml)",
+      "brand": "WILD STONE",
+      "store": "AJIO",
+      "category": "Beauty & fragrance",
+      "price": 376,
+      "mrp": 799,
+      "discount": 53,
+      "rating": "4.3 (515)",
+      "image": "images/deals-2026-12-13-wild-stone-hydra-energy-eau-de-parfum.jpg",
+      "buy": "https://ajiio.in/la7y7zX",
+      "added": "2026-12-13"
+    },
+    {
+      "id": "2026-12-13-avaasa-embroidered-straight-kurta-rose-gold",
+      "name": "AVAASA MIX N' MATCH Women Embroidered Straight Kurta (Rose Gold)",
+      "brand": "AVAASA MIX N' MATCH",
+      "store": "AJIO",
+      "category": "Ethnic wear",
+      "price": 300,
+      "mrp": 599,
+      "discount": 50,
+      "rating": "4.2 (259)",
+      "image": "images/deals-2026-12-13-avaasa-embroidered-straight-kurta-rose-gold.jpg",
+      "buy": "https://ajiio.in/1sKbr03",
+      "added": "2026-12-13"
+    },
+    {
+      "id": "2026-12-13-rio-women-cable-knit-chenille-sweater-lilac",
+      "name": "RIO Women Cable-Knit Chenille Sweater (Lilac)",
+      "brand": "RIO",
+      "store": "AJIO",
+      "category": "Winter wear",
+      "price": 650,
+      "mrp": 1299,
+      "discount": 50,
+      "rating": "4.2 (226)",
+      "image": "images/deals-2026-12-13-rio-women-cable-knit-chenille-sweater-lilac.jpg",
+      "buy": "https://ajiio.in/gI4fQcD",
+      "added": "2026-12-13"
+    },
+    {
       "id": "2026-12-12-hrx-men-black-red-striped-slip-on-sneakers",
       "name": "HRX by Hrithik Roshan Men Black & Red Striped Contrast Sole Slip On Sneakers",
       "brand": "HRX by Hrithik Roshan",
@@ -1443,5 +1583,5 @@
       "added": "2026-12-10"
     }
   ],
-  "updated": "2026-12-12"
+  "updated": "2026-12-13"
 }
