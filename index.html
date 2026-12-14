@@ -183,8 +183,17 @@
   .combo-total span { display:block; margin-top:2px; font-size:11px; color:var(--faint); }
   .combo-count { display:none; }
   .shop-tools { position:sticky; top:65px; z-index:30; background:var(--tools); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); padding:12px 0 10px; margin-bottom:16px; border-bottom:1px solid var(--line); }
-  .chips { display:flex; gap:8px; overflow-x:auto; padding:2px 2px 10px; scrollbar-width:none; -webkit-mask-image:linear-gradient(to right,#000 92%,transparent); mask-image:linear-gradient(to right,#000 92%,transparent); }
+  .chips-wrap { display:flex; align-items:flex-start; gap:8px; }
+  .chips { flex:1 1 auto; min-width:0; display:flex; gap:8px; overflow-x:auto; padding:2px 2px 10px; scrollbar-width:none; -webkit-mask-image:linear-gradient(to right,#000 92%,transparent); mask-image:linear-gradient(to right,#000 92%,transparent); }
   .chips::-webkit-scrollbar { display:none; }
+  .drag-scroll { cursor:grab; }
+  .drag-scroll.dragging { cursor:grabbing; user-select:none; -webkit-user-select:none; }
+  .drag-scroll.dragging * { pointer-events:none !important; }
+  .strip-arrow { display:none; flex:0 0 auto; width:40px; height:40px; margin-top:2px; border-radius:50%; border:1px solid var(--line); background:var(--chip-bg); color:var(--ink); cursor:pointer; place-items:center; transition:border-color .2s,opacity .2s,transform .18s; }
+  .strip-arrow svg { width:18px; height:18px; }
+  .strip-arrow:hover:not(:disabled) { border-color:var(--gold); transform:translateY(-1px); }
+  .strip-arrow:disabled { opacity:.35; cursor:default; }
+  @media (min-width:769px) { .strip-arrow { display:grid; } }
   .chip { flex:0 0 auto; min-height:40px; border:1px solid var(--line); background:var(--chip-bg); color:var(--muted); border-radius:999px; padding:9px 15px; font:700 13px var(--sans); cursor:pointer; transition:all .2s; }
   .chip:hover { color:var(--ink); border-color:var(--gold); transform:translateY(-1px); }
   .chip.active { background:var(--badge-bg); color:var(--badge-ink); border-color:var(--badge-bg); }
@@ -258,7 +267,7 @@
     <a class="tg" href="https://t.me/sales_n_deals" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg><span class="tg-label">Join Telegram</span></a>
   </div>
 </header>
-<nav class="dept-bar" aria-label="Shop by category"><div class="dept-inner" id="deptBar"></div></nav>
+<nav class="dept-bar" aria-label="Shop by category"><div class="dept-inner drag-scroll" id="deptBar"></div></nav>
 <section class="hero">
   <div>
     <div class="hero-kicker">Daily research · Weekly picks</div>
@@ -280,7 +289,11 @@
 
   <div class="section-head"><div><h2>Shop all deals</h2><p>Products stay listed for one month.</p></div></div>
   <div class="shop-tools">
-    <div class="chips" id="chips"></div>
+    <div class="chips-wrap">
+      <button type="button" class="strip-arrow" id="chipsPrev" aria-label="Scroll categories left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="chips drag-scroll" id="chips" aria-label="Filter by category, drag or scroll sideways"></div>
+      <button type="button" class="strip-arrow" id="chipsNext" aria-label="Scroll categories right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
     <div class="controls">
       <label class="sort">Sort
         <select id="sortSel" aria-label="Sort deals">
@@ -686,6 +699,62 @@ document.addEventListener("click", function (e) {
   if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).then(done).catch(function () { prompt("Copy this combo link:", url); }); }
   else prompt("Copy this combo link:", url);
 });
+function makeDragScroll(el, prevBtn, nextBtn) {
+  if (!el) return;
+  function updateArrows() {
+    var max = el.scrollWidth - el.clientWidth;
+    if (prevBtn) prevBtn.disabled = el.scrollLeft <= 2;
+    if (nextBtn) nextBtn.disabled = max <= 2 || el.scrollLeft >= max - 2;
+  }
+  if (prevBtn) prevBtn.addEventListener("click", function () { el.scrollBy({ left: -Math.max(240, el.clientWidth * 0.7), behavior: "smooth" }); });
+  if (nextBtn) nextBtn.addEventListener("click", function () { el.scrollBy({ left: Math.max(240, el.clientWidth * 0.7), behavior: "smooth" }); });
+  el.addEventListener("scroll", updateArrows, { passive: true });
+  window.addEventListener("resize", updateArrows);
+  if (window.MutationObserver) new MutationObserver(updateArrows).observe(el, { childList: true });
+  updateArrows();
+  el.addEventListener("wheel", function (e) {
+    var max = el.scrollWidth - el.clientWidth;
+    if (max <= 2) return;
+    var delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (!delta) return;
+    var atStart = el.scrollLeft <= 0 && delta < 0;
+    var atEnd = el.scrollLeft >= max - 1 && delta > 0;
+    if (atStart || atEnd) return;
+    e.preventDefault();
+    el.scrollLeft += delta;
+  }, { passive: false });
+  var down = false, moved = false, startX = 0, startScroll = 0, pointerId = null;
+  el.addEventListener("pointerdown", function (e) {
+    if (e.pointerType === "touch" || (e.button !== undefined && e.button !== 0)) return;
+    down = true; moved = false; pointerId = e.pointerId;
+    startX = e.clientX; startScroll = el.scrollLeft;
+  });
+  el.addEventListener("pointermove", function (e) {
+    if (!down || e.pointerId !== pointerId) return;
+    var dx = e.clientX - startX;
+    if (!moved && Math.abs(dx) < 6) return;
+    if (!moved) { moved = true; el.classList.add("dragging"); try { el.setPointerCapture(pointerId); } catch (err) {} }
+    e.preventDefault();
+    el.scrollLeft = startScroll - dx;
+  });
+  function endDrag(e) {
+    if (!down || (e && e.pointerId !== undefined && e.pointerId !== pointerId)) return;
+    down = false; pointerId = null;
+    el.classList.remove("dragging");
+    if (moved) {
+      var suppress = function (ev) { ev.preventDefault(); ev.stopPropagation(); el.removeEventListener("click", suppress, true); };
+      el.addEventListener("click", suppress, true);
+      setTimeout(function () { el.removeEventListener("click", suppress, true); }, 350);
+    }
+    moved = false;
+    updateArrows();
+  }
+  el.addEventListener("pointerup", endDrag);
+  el.addEventListener("pointercancel", endDrag);
+  el.addEventListener("dragstart", function (e) { e.preventDefault(); });
+}
+makeDragScroll(document.getElementById("chips"), document.getElementById("chipsPrev"), document.getElementById("chipsNext"));
+makeDragScroll(document.getElementById("deptBar"), null, null);
 document.getElementById("deptBar").addEventListener("click", function (e) {
   var b = e.target.closest("[data-dept]");
   if (!b) return;
