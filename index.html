@@ -145,6 +145,9 @@
   .combo-head { display:flex; align-items:center; gap:8px; padding:14px 16px 0; }
   .combo-tag { background:var(--badge-bg); color:var(--badge-ink); font-size:11px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; padding:5px 9px; border-radius:7px; }
   .combo-head-sub { font-size:12px; font-weight:700; color:var(--muted); }
+  .combo-share { margin-left:auto; border:1px solid var(--line); background:var(--chip-bg); color:var(--text); font:700 12px var(--sans); padding:7px 12px; border-radius:999px; cursor:pointer; }
+  .combo-share:hover { border-color:var(--gold); }
+  .combo-card.shared-highlight { outline:3px solid var(--gold); outline-offset:2px; }
   .combo-imgs { display:flex; padding:12px 14px 0; }
   .combo-img { position:relative; flex:1 1 0; aspect-ratio:4/5; background:var(--img-bg); border-radius:13px; overflow:hidden; }
   .combo-img img,.combo-hero img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .55s cubic-bezier(.2,.8,.2,1); }
@@ -541,8 +544,11 @@ function renderCombos(combos) {
           + '<div class="price">' + fmt(d.price) + " <s>" + fmt(d.mrp) + "</s></div>"
           + '<a class="buy" data-track="combo_buy" data-product="' + esc(d.name) + '" data-brand="' + esc(d.brand) + '" data-store="' + esc(d.store) + '" data-category="' + esc(d.category || "") + '" data-price="' + esc(d.price) + '" href="' + esc(d.buy) + '" target="_blank" rel="sponsored noopener">Buy on ' + esc(d.store) + "</a></div>";
       }
-      return '<article class="combo-card reveal">'
-        + '<div class="combo-head"><span class="combo-tag">Combo</span><span class="combo-head-sub">Complete the look</span></div>'
+      var slug = comboImgSlug(a) + "--" + comboImgSlug(b);
+      var headSub = a.category === "Desk setup" ? "Complete desk setup" : (a.category === "Home decor" ? "Complete the room" : "Complete the look");
+      return '<article class="combo-card reveal" id="combo-' + esc(slug) + '" data-combo="' + esc(slug) + '">'
+        + '<div class="combo-head"><span class="combo-tag">Combo</span><span class="combo-head-sub">' + headSub + '</span>'
+        + '<button type="button" class="combo-share" data-share-combo="' + esc(slug) + '" data-share-title="' + esc(displayName(a)) + " + " + esc(displayName(b)) + " — " + fmt(total) + '">Share combo</button></div>'
         + hero
         + '<div class="combo-items">' + citem(a) + citem(b) + "</div>"
         + '<div class="combo-total">Together <b>' + fmt(total) + "</b> · You save <b>" + fmt(save) + "</b><span>Buy both — two separate checkouts</span></div>"
@@ -559,6 +565,19 @@ function renderCombos(combos) {
     };
     cg.addEventListener("scroll", updateComboCount, { passive: true });
     updateComboCount();
+  }
+  if (!window.__comboDeepLinkDone) {
+    var want = null;
+    try { want = new URLSearchParams(location.search).get("combo"); } catch (e) {}
+    if (!want && location.hash.indexOf("#combo-") === 0) want = location.hash.slice(7);
+    if (want) {
+      var card = sec.querySelector('[data-combo="' + want.replace(/"/g, "") + '"]');
+      if (card) {
+        window.__comboDeepLinkDone = true;
+        card.classList.add("visible", "shared-highlight");
+        setTimeout(function () { card.scrollIntoView({ behavior: "smooth", block: "center" }); }, 350);
+      }
+    }
   }
 }
 function render(updated) {
@@ -601,6 +620,16 @@ function render(updated) {
   grid.innerHTML = list.map(function (d) { return productCard(d, updated, 0); }).join("");
   observeReveals();
 }
+document.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-share-combo]");
+  if (!b) return;
+  var url = location.origin + location.pathname + "?combo=" + encodeURIComponent(b.getAttribute("data-share-combo"));
+  var title = b.getAttribute("data-share-title") || "SHAD0WO5 Deals combo";
+  if (navigator.share) { navigator.share({ title: title, text: title, url: url }).catch(function () {}); return; }
+  var done = function () { var old = b.textContent; b.textContent = "Link copied"; setTimeout(function () { b.textContent = old; }, 1800); };
+  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).then(done).catch(function () { prompt("Copy this combo link:", url); }); }
+  else prompt("Copy this combo link:", url);
+});
 document.getElementById("chips").addEventListener("click", function (e) {
   var b = e.target.closest(".chip");
   if (!b) return;
