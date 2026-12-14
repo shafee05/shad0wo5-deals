@@ -46,7 +46,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
@@ -571,6 +571,98 @@
   /* Filter bar scrolls away; only header/search stays sticky (user, 14 Dec) */
   .shop-tools{position:static;top:auto}
 
+
+  /* Approved preview-pro clay design + Fraunces/Public Sans (15 Dec 2026) */
+  :root{--bg:#f4f1ea;--surface:#fdfbf7;--surface2:#ece6da;--ink:#17233b;--muted:#5d6577;--faint:#7c8496;--line:#ddd4c4;--gold:#b98a2f;--save:#177245;--sans:"Public Sans",system-ui,sans-serif;--display:"Fraunces",Georgia,serif;
+  --clay:14px 16px 30px rgba(96,78,48,.18),-10px -10px 24px rgba(255,255,255,.95),inset 3px 3px 7px rgba(255,255,255,.95),inset -7px -9px 16px rgba(120,96,58,.13);
+  --clay-sm:8px 10px 20px rgba(96,78,48,.16),-6px -6px 16px rgba(255,255,255,.92),inset 2px 2px 5px rgba(255,255,255,.95),inset -5px -6px 11px rgba(120,96,58,.12);
+  --clay-in:inset 5px 6px 13px rgba(96,78,48,.20),inset -5px -5px 12px rgba(255,255,255,.9);
+  --clay-navy:10px 12px 24px rgba(5,10,24,.45),-6px -6px 18px rgba(90,120,180,.20),inset 3px 3px 7px rgba(255,255,255,.18),inset -8px -10px 18px rgba(0,0,0,.35);
+  --panel-grad:linear-gradient(145deg,#fdfbf7,#ece6da);--surface-grad:linear-gradient(145deg,#fdfbf7,#ece6da)}
+  html[data-theme="dark"]{--bg:#0d1526;--surface:#16213a;--surface2:#1c2a49;--ink:#f2ecdf;--muted:#a9b2c6;--faint:#93a2bf;--line:#2a3a5f;--gold:#d9ab4e;--save:#4cc38a;
+  --clay:14px 16px 30px rgba(0,0,0,.55),-9px -9px 24px rgba(82,108,165,.20),inset 3px 3px 7px rgba(255,255,255,.10),inset -8px -10px 18px rgba(0,0,0,.38);
+  --clay-sm:8px 10px 20px rgba(0,0,0,.5),-6px -6px 16px rgba(82,108,165,.17),inset 2px 2px 5px rgba(255,255,255,.09),inset -6px -7px 13px rgba(0,0,0,.34);
+  --clay-in:inset 5px 6px 14px rgba(0,0,0,.55),inset -5px -5px 12px rgba(82,108,165,.18);
+  --panel-grad:linear-gradient(145deg,#1c2a49,#131e35);--surface-grad:linear-gradient(145deg,#1c2a49,#131e35)}
+  body{font-family:var(--sans);background:radial-gradient(900px 520px at 8% -5%,rgba(255,255,255,.75),transparent 60%),radial-gradient(800px 600px at 105% 12%,rgba(185,138,47,.10),transparent 55%),var(--bg);color:var(--ink)}
+  html[data-theme="dark"] body{background:radial-gradient(900px 520px at 8% -5%,rgba(82,108,165,.22),transparent 60%),var(--bg)}
+  .wrap,.join,.foot-inner{max-width:1280px;margin-left:auto;margin-right:auto;padding-left:28px;padding-right:28px}
+  .appbar{position:sticky;top:0;z-index:50;background:transparent;box-shadow:none;padding:14px 28px 0}
+  .appbar-inner{max-width:1224px;margin:auto;background:linear-gradient(145deg,#1b3260,#101f3e 70%);border-radius:28px;box-shadow:var(--clay-navy);padding:14px 20px;color:#f5efe1}
+  .appbar-inner::before{content:none}
+  .logo-name{color:#f5efe1;font-weight:800;letter-spacing:.02em}.logo-name span{color:var(--gold)}
+  .logo-mark{border-radius:14px;box-shadow:5px 6px 14px rgba(0,0,0,.4),inset 2px 2px 4px rgba(255,255,255,.4)}
+  .appbar-search input{background:linear-gradient(145deg,#0d1b36,#16294e);color:#f5efe1;border:0;border-radius:18px;box-shadow:inset 5px 6px 13px rgba(0,0,0,.55),inset -4px -4px 10px rgba(110,140,200,.22);font-family:var(--sans)}
+  .appbar-search input::placeholder{color:#c8d0e2}
+  .theme-toggle{border:0;border-radius:16px;background:linear-gradient(145deg,#223a68,#14264a);color:#f5efe1;box-shadow:6px 7px 15px rgba(0,0,0,.38),inset 2px 2px 5px rgba(255,255,255,.22)}
+  .appbar .tg{border-radius:18px;background:linear-gradient(145deg,#fffaf0,#e9dfc9);color:#0e1a34;box-shadow:7px 8px 18px rgba(0,0,0,.38),inset 3px 3px 6px #fff,inset -5px -6px 11px rgba(150,120,70,.25)}
+  .quick-nav{max-width:1280px;margin:auto;padding:16px 28px 8px;gap:10px}
+  .quick-btn{background:linear-gradient(145deg,var(--surface),var(--surface2));color:var(--ink);border:0;border-radius:16px;padding:10px 16px;box-shadow:var(--clay-sm);font-family:var(--sans);font-weight:600}
+  .quick-btn.primary{background:linear-gradient(145deg,#1d3563,#101f3e);color:#f5efe1;box-shadow:var(--clay-navy)}
+  .quick-btn .q-count{color:var(--muted)}.quick-btn.primary .q-count{color:#c8d0e2}
+  .hero{max-width:1224px;width:calc(100% - 56px);margin:20px auto 6px;background:linear-gradient(145deg,var(--surface),var(--surface2));border-radius:36px;box-shadow:var(--clay);padding:46px;grid-template-columns:1.15fr .85fr;align-items:center}
+  .hero::before,.hero::after{content:none}
+  .hero h1{font-family:var(--display);font-weight:640;font-size:clamp(38px,4.6vw,60px);line-height:1.04;letter-spacing:-.015em;color:var(--ink)}
+  .hero p{color:var(--muted);font-size:17px;font-weight:400;max-width:52ch;line-height:1.55}
+  .hero-stats{gap:14px;flex-wrap:wrap}
+  .stat{background:linear-gradient(145deg,var(--surface),var(--surface2));border-radius:20px;box-shadow:var(--clay-sm);padding:14px 18px;min-width:128px}
+  .stat strong{font-size:24px;font-variant-numeric:tabular-nums;color:var(--ink)}
+  .stat span{color:var(--muted);font-size:13px}
+  .section-head{background:linear-gradient(145deg,var(--surface),var(--surface2));border-radius:24px;box-shadow:var(--clay-sm);padding:18px 22px;align-items:center;margin:34px 0 24px}
+  .section-head h2{font-family:var(--display);font-size:32px;font-weight:640;letter-spacing:-.01em;color:var(--ink)}
+  .section-head p{color:var(--muted);font-size:14px;font-weight:400;text-align:right;margin:0}
+  .top-grid,.combo-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+  .card,.combo-card{background:linear-gradient(145deg,var(--surface),var(--surface2));border:0;border-radius:28px;box-shadow:var(--clay-sm);padding:16px;overflow:hidden}
+  .card:hover,.combo-card:hover{transform:translateY(-3px);box-shadow:var(--clay)}
+  .card .img{border-radius:20px;box-shadow:var(--clay-in);padding:8px;background:var(--surface2);aspect-ratio:4/4.6}
+  .card .img::after{content:none}
+  .card .img img{border-radius:15px;object-fit:contain;filter:none}
+  .card .off,.combo-img .off{display:none}
+  .card .rank{top:auto;bottom:16px;left:16px;right:auto;width:auto;height:auto;background:#14264a;color:#f5efe1;font-size:12px;font-weight:700;padding:6px 11px;border-radius:13px;box-shadow:5px 6px 13px rgba(0,0,0,.3),inset 2px 2px 4px rgba(255,255,255,.25)}
+  .card .new-ribbon{background:#14264a;color:#f5efe1;border-radius:11px;padding:6px 10px}
+  .card .body{padding:14px 2px 0;gap:4px}
+  .card .brand{font-size:12.5px;color:var(--ink)}
+  .card .name{font-size:15px;font-weight:600;min-height:2.7em}
+  .card .rating{color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
+  .card .price,.combo-item .price{font-size:18px;font-weight:800;letter-spacing:0;font-variant-numeric:tabular-nums;color:var(--ink)}
+  .off-text{color:var(--save);font-size:13.5px;font-weight:700}
+  .card .save{color:var(--save)}
+  .buy-row .buy,.combo-item .buy{background:linear-gradient(145deg,#1d3563,#101f3e);color:#f5efe1;border-radius:17px;box-shadow:7px 8px 17px rgba(16,31,62,.35),inset 3px 3px 6px rgba(255,255,255,.28),inset -6px -7px 13px rgba(0,0,0,.32);font-family:var(--sans)}
+  .buy-row .buy:hover,.combo-item .buy:hover{background:linear-gradient(145deg,#243f73,#14264a)}
+  .share-btn,.combo-share{background:linear-gradient(145deg,var(--surface),var(--surface2));border:0;color:var(--ink);border-radius:17px;box-shadow:var(--clay-sm);font-family:var(--sans)}
+  .combo-head{padding:2px 2px 0}.combo-tag{background:#14264a;color:#f5efe1;border-radius:11px}
+  .combo-imgs{padding:12px 0 0;gap:6px;align-items:center}
+  .combo-img{border-radius:16px;box-shadow:var(--clay-in);aspect-ratio:1/1.15}
+  .combo-img::after{content:none}.combo-img img{filter:none}
+  html[data-theme="dark"] .combo-img img{filter:brightness(.96)}
+  .combo-plus{background:linear-gradient(145deg,var(--surface),var(--surface2));width:30px;height:30px;flex:0 0 30px;border-radius:11px;display:grid;place-items:center;box-shadow:var(--clay-sm);color:var(--gold);font-size:18px;padding:0}
+  .combo-items{padding:14px 2px 0}
+  .combo-total{margin:14px 0 0;background:linear-gradient(145deg,var(--surface),var(--surface2));border:0;border-radius:18px;box-shadow:var(--clay-in);font-variant-numeric:tabular-nums}
+  .dept-bar.in-shop{border:0;border-radius:24px;box-shadow:var(--clay-sm);background:linear-gradient(145deg,var(--surface),var(--surface2));margin-bottom:16px}
+  .shop-tools{position:static;background:linear-gradient(145deg,var(--surface),var(--surface2));border:0;border-radius:24px;box-shadow:var(--clay-sm);padding:16px;margin-bottom:24px;backdrop-filter:none}
+  .chip,.store-btn,.sort select{background:linear-gradient(145deg,var(--surface),var(--surface2));border:0;color:var(--ink);border-radius:17px;box-shadow:var(--clay-sm);font-family:var(--sans)}
+  .chip.active,.store-btn.active{background:linear-gradient(145deg,#1d3563,#101f3e);color:#f5efe1;box-shadow:var(--clay-in)}
+  .strip-arrow{background:linear-gradient(145deg,var(--surface),var(--surface2));border:0;color:var(--ink);box-shadow:var(--clay-sm);border-radius:16px}
+  .load-more-btn{background:linear-gradient(145deg,var(--surface),var(--surface2));border:0;color:var(--ink);border-radius:17px;box-shadow:var(--clay);font-family:var(--sans)}
+  .join{margin-top:52px}.join-inner{background:linear-gradient(145deg,#1b3260,#0e1a34 72%);border-radius:36px;box-shadow:var(--clay-navy);padding:40px 44px}
+  .join-inner::after{content:none}.join h2{font-family:var(--display);font-weight:640;font-size:30px}
+  .join .tg{border-radius:18px;background:linear-gradient(145deg,#fffaf0,#e9dfc9);color:#0e1a34}
+  footer{background:transparent;border:0;padding:0 28px 36px}
+  .foot-inner{background:linear-gradient(145deg,var(--surface),var(--surface2));border-radius:26px;box-shadow:var(--clay-sm);padding:24px;color:var(--muted)}
+  .skel{background:linear-gradient(145deg,var(--surface),var(--surface2));border-radius:28px;box-shadow:var(--clay-sm)}
+  @media(max-width:1024px){.top-grid,.combo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{grid-template-columns:1fr}}
+  @media(max-width:680px){.wrap,.join{padding-left:16px;padding-right:16px}.appbar{padding:10px 12px 0}.appbar-inner{border-radius:24px;padding:12px 14px}
+  .quick-nav{padding:12px 16px 6px}.hero{width:calc(100% - 32px);padding:28px 22px;border-radius:30px}.stat{min-width:104px;flex:1}
+  .section-head{padding:15px 17px}.section-head h2{font-size:25px}.section-head p{display:none}
+  .top-grid,.combo-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:none}
+  .top-grid .card,.combo-grid .combo-card{flex:0 0 72%;scroll-snap-align:start}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card,.combo-card{border-radius:24px;padding:12px}
+  .join-inner{padding:30px 24px}footer{padding:0 16px 30px}}
+  html[data-theme="dark"] .buy-row .buy,html[data-theme="dark"] .combo-item .buy,html[data-theme="dark"] .quick-btn.primary,html[data-theme="dark"] .chip.active,html[data-theme="dark"] .store-btn.active{background:linear-gradient(145deg,#243f73,#14264a);color:#f5efe1}
+  html[data-theme="dark"] .card .rank,html[data-theme="dark"] .card .new-ribbon,html[data-theme="dark"] .combo-tag{background:#243f73;color:#f5efe1}
+  @media(max-width:680px){.appbar-inner{gap:8px}.logo-name{font-size:13px}.logo-mark{width:32px;height:32px}.theme-toggle{margin-left:auto;width:34px;height:34px}.appbar .tg{padding:8px 10px;font-size:11.5px}.tg-label{display:inline}.appbar-search{order:3;flex:1 1 100%}}
+  @media(max-width:680px){.card .price{font-size:16px}.share-btn span{display:none}.share-btn{padding:12px}.buy-row .buy{font-size:13px;padding:12px 4px}}
 </style>
 </head>
 <body>
@@ -596,22 +688,20 @@
 </nav>
 <section class="hero">
   <div>
-    <div class="hero-kicker">Daily research · Weekly picks</div>
-    <h1>The week’s best deals, <em>ranked for value.</em></h1>
-    <p>Big discounts. Low prices. Highly rated products.</p>
+    <h1>The week’s best deals, ranked for value.</h1>
+    <p>Every product is checked by hand for discount, rating and review count before it is listed. Prices are re-checked daily, and anything older than a month comes off the page.</p>
   </div>
   <div class="hero-stats" aria-label="Deal summary">
     <div class="stat"><strong id="productCount">—</strong><span>products live now</span></div>
-    <div class="stat updated-stat"><strong id="updated">Updated —</strong><span>researched daily</span></div>
+    <div class="stat"><strong>4.0★+</strong><span>minimum rating</span></div><div class="stat updated-stat"><strong id="updated">Updated —</strong><span>last updated</span></div>
   </div>
 </section>
-<div class="trust-strip" aria-label="Why shop here"><span>✓ Prices checked daily</span><span>★ 4.0+ rated picks</span><span>▣ Checkout on Myntra · AJIO · Flipkart</span><span>↻ Fresh deals every day</span></div>
 <p class="feed-note" id="feedNote" hidden></p>
 <main class="wrap">
-  <div class="section-head" id="topSection"><div><h2>Top 5 recommended</h2><p>Our strongest picks this week.</p></div><span class="section-badge">Best value first</span></div>
+  <div class="section-head" id="topSection"><div><h2>Top 5 this week</h2></div><p>Ranked by discount, rating and reviews</p></div>
   <section class="top-grid" id="topPicks" aria-label="Top five recommended deals" aria-busy="true"><div class="skel" aria-hidden="true"><div class="sk-img"></div><div class="sk-body"><div class="sk-line short"></div><div class="sk-line mid"></div><div class="sk-line price"></div></div></div><div class="skel" aria-hidden="true"><div class="sk-img"></div><div class="sk-body"><div class="sk-line short"></div><div class="sk-line mid"></div><div class="sk-line price"></div></div></div><div class="skel" aria-hidden="true"><div class="sk-img"></div><div class="sk-body"><div class="sk-line short"></div><div class="sk-line mid"></div><div class="sk-line price"></div></div></div><div class="skel" aria-hidden="true"><div class="sk-img"></div><div class="sk-body"><div class="sk-line short"></div><div class="sk-line mid"></div><div class="sk-line price"></div></div></div><div class="skel" aria-hidden="true"><div class="sk-img"></div><div class="sk-body"><div class="sk-line short"></div><div class="sk-line mid"></div><div class="sk-line price"></div></div></div></section>
 
-  <div class="section-head" id="comboHead"><div><h2>5 combos worth buying</h2><p>Pairs that complete the look.</p></div><span class="section-badge">Complete the look</span></div>
+  <div class="section-head" id="comboHead"><div><h2>5 combos worth buying</h2></div><p>Pairs that complete the look, priced together</p></div>
   <section class="combo-section" id="combo-section" aria-busy="true"><div class="combo-grid"><div class="skel" aria-hidden="true"><div class="sk-img"></div><div class="sk-body"><div class="sk-line short"></div><div class="sk-line mid"></div><div class="sk-line price"></div></div></div><div class="skel" aria-hidden="true"><div class="sk-img"></div><div class="sk-body"><div class="sk-line short"></div><div class="sk-line mid"></div><div class="sk-line price"></div></div></div><div class="skel" aria-hidden="true"><div class="sk-img"></div><div class="sk-body"><div class="sk-line short"></div><div class="sk-line mid"></div><div class="sk-line price"></div></div></div></div></section>
 
   <div class="section-head" id="shopSection"><div><h2>Shop all deals</h2><p>Products stay listed for one month.</p></div></div>
@@ -847,16 +937,16 @@ function productCard(d, updated, rank) {
   var ri = ratingInfo(d.rating);
   var rating = d.rating ? '<div class="rating">' + esc(d.rating) + ' ★</div>' : '<div class="rating">New listing</div>';
   var save = Number(d.mrp) - Number(d.price);
-  var why = rank ? '<div class="why">Why we recommend it: ' + esc(d.discount) + '% off · ' + (ri ? esc(ri.value) + '★' : 'new') + ' · ' + esc(ratingCountLabel(d)) + '</div>' : '';
+  var why = '';
   return '<article class="card reveal' + (rank ? ' top-card' : '') + '" data-product-id="' + esc(d.id) + '">'
     + '<div class="img"><img src="' + esc(d.image) + '" alt="' + esc(d.name) + '" loading="lazy">'
     + '<span class="off">' + esc(d.discount) + '% OFF</span>'
-    + (rank ? '<span class="rank" aria-label="Rank ' + rank + '">' + rank + '</span>' : (isNew ? '<span class="new-ribbon">NEW</span>' : '')) + '</div>'
+    + (rank ? '<span class="rank" aria-label="Rank ' + rank + '">No. ' + rank + '</span>' : (isNew ? '<span class="new-ribbon">NEW</span>' : '')) + '</div>'
     + '<div class="body"><div class="brand">' + esc(d.brand) + ' <span class="store">· ' + esc(d.store) + '</span></div>'
     + '<div class="name">' + esc(displayName(d)) + '</div>'
     + '<div class="meta">' + esc(d.category || '') + (addedLabel(d.added, updated) ? ' · ' + esc(addedLabel(d.added, updated)) : '') + '</div>'
     + rating + why
-    + '<div class="price">' + fmt(d.price) + ' <s>' + fmt(d.mrp) + '</s></div>'
+    + '<div class="price">' + fmt(d.price) + ' <s>' + fmt(d.mrp) + '</s> <span class="off-text">' + esc(d.discount) + '% off</span></div>'
     + (save > 0 ? '<div class="save">You save ' + fmt(save) + '</div>' : '')
     + '<div class="buy-row"><a class="buy" data-track="' + (rank ? 'top_pick_buy' : 'deal_buy') + '" data-product="' + esc(d.name) + '" data-brand="' + esc(d.brand) + '" data-store="' + esc(d.store) + '" data-category="' + esc(d.category || '') + '" data-price="' + esc(d.price) + '" href="' + esc(d.buy) + '" target="_blank" rel="sponsored noopener">Buy on ' + esc(d.store) + '</a>'
     + '<button type="button" class="share-btn" data-share-product="' + esc(d.id) + '" data-share-title="' + esc(d.brand) + ' ' + esc(displayName(d)) + ' — ' + fmt(d.price) + ' (' + esc(d.discount) + '% off) on ' + esc(d.store) + '" aria-label="Share this product"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6l6.8-4.2M8.6 13.4l6.8 4.2"/></svg><span>Share</span></button></div>'
