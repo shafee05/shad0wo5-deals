@@ -548,6 +548,26 @@
     .skel{border-radius:24px;padding:8px}
     .foot-inner{border-radius:24px;padding:20px}
   }
+
+  /* Combo balance fix (14 Dec 2026, user laptop photo): combo posters were
+     oversized 4:5 heroes with a white sheen wash, dominating the viewport
+     and lighting differently from the rest. Smaller balanced cards, square
+     unified image area, no sheen overlay, neutral image tone. */
+  .combo-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,248px),1fr));gap:16px;align-items:stretch}
+  .combo-card{padding:10px}
+  .combo-card:hover{transform:translateY(-3px)}
+  .combo-hero{display:none}
+  .combo-imgs[hidden]{display:flex}
+  .combo-imgs{padding:10px 2px 0}
+  .combo-img{aspect-ratio:4/5}
+  .combo-img::after,.combo-hero::after{content:none}
+  .combo-img,.combo-hero{box-shadow:inset 0 0 0 1px rgba(120,102,78,.10)}
+  .combo-img img,.combo-hero img{filter:none}
+  html[data-theme="dark"] .combo-img img,html[data-theme="dark"] .combo-hero img{filter:brightness(.95) saturate(.98)}
+  .combo-head{padding:8px 6px 0}
+  .combo-items{padding:12px 6px 0;gap:10px}
+  .combo-total{margin:12px 2px 2px}
+  @media(max-width:640px){.combo-card{flex-basis:86%}}
 </style>
 </head>
 <body>
