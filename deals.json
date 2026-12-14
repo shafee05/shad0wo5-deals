@@ -1,6 +1,146 @@
 {
   "deals": [
     {
+      "id": "2026-12-14-red-tape-men-mesh-running-shoes",
+      "name": "Red Tape Men Mesh Running Shoes",
+      "brand": "Red Tape",
+      "store": "Myntra",
+      "category": "Sneakers",
+      "price": 1342,
+      "mrp": 7899,
+      "discount": 83,
+      "rating": "4.2 (518)",
+      "image": "images/deals-2026-12-14-red-tape-men-mesh-running-shoes.jpg",
+      "buy": "https://myntr.it/WkL3O3N",
+      "added": "2026-12-14"
+    },
+    {
+      "id": "2026-12-14-roadster-men-lace-ups-casual-sneakers",
+      "name": "The Roadster Lifestyle Co Men Lace-Ups Casual Sneakers",
+      "brand": "The Roadster Lifestyle Co",
+      "store": "Myntra",
+      "category": "Sneakers",
+      "price": 976,
+      "mrp": 4999,
+      "discount": 80,
+      "rating": "4.0 (6.7k)",
+      "image": "images/deals-2026-12-14-roadster-men-lace-ups-casual-sneakers.jpg",
+      "buy": "https://myntr.it/1xRPtLr",
+      "added": "2026-12-14"
+    },
+    {
+      "id": "2026-12-14-jumpcuts-men-printed-side-tape-track-pants",
+      "name": "JUMPCUTS Men Printed Side Tape Baggy-Fit Track Pants",
+      "brand": "JUMPCUTS",
+      "store": "Myntra",
+      "category": "Track pants",
+      "price": 545,
+      "mrp": 1999,
+      "discount": 73,
+      "rating": "4.2 (910)",
+      "image": "images/deals-2026-12-14-jumpcuts-men-printed-side-tape-track-pants.jpg",
+      "buy": "https://myntr.it/sUkm1dJ",
+      "added": "2026-12-14"
+    },
+    {
+      "id": "2026-12-14-rain-rainbow-floral-printed-straight-kurta",
+      "name": "Rain & Rainbow Floral Printed Notch Neck Pure Cotton Straight Kurta",
+      "brand": "Rain & Rainbow",
+      "store": "Myntra",
+      "category": "Ethnic wear",
+      "price": 1173,
+      "mrp": 2475,
+      "discount": 53,
+      "rating": "4.4 (1.2k)",
+      "image": "images/deals-2026-12-14-rain-rainbow-floral-printed-straight-kurta.jpg",
+      "buy": "https://myntr.it/lnXs0eD",
+      "added": "2026-12-14"
+    },
+    {
+      "id": "2026-12-14-glitchez-men-straight-fit-heavy-fade-jeans",
+      "name": "glitchez Men Straight Fit Heavy Fade Jeans",
+      "brand": "glitchez",
+      "store": "Myntra",
+      "category": "Jeans",
+      "price": 703,
+      "mrp": 2199,
+      "discount": 68,
+      "rating": "4.2 (939)",
+      "image": "images/deals-2026-12-14-glitchez-men-straight-fit-heavy-fade-jeans.jpg",
+      "buy": "https://myntr.it/kvf7iMt",
+      "added": "2026-12-14"
+    },
+    {
+      "id": "2026-12-14-beardo-men-mariner-eau-de-parfum",
+      "name": "BEARDO Men Mariner Eau De Parfum",
+      "brand": "BEARDO",
+      "store": "AJIO",
+      "category": "Beauty & fragrance",
+      "price": 280,
+      "mrp": 799,
+      "discount": 65,
+      "rating": "4.1 (480)",
+      "image": "images/deals-2026-12-14-beardo-men-mariner-eau-de-parfum.jpg",
+      "buy": "https://ajiio.in/7an5hTL",
+      "added": "2026-12-14"
+    },
+    {
+      "id": "2026-12-14-us-polo-assn-men-anton-5-0-sneakers-tan",
+      "name": "U.S. POLO ASSN. Men Anton 5.0 Sneakers (Tan)",
+      "brand": "U.S. POLO ASSN.",
+      "store": "AJIO",
+      "category": "Sneakers",
+      "price": 1672,
+      "mrp": 3799,
+      "discount": 56,
+      "rating": "4.0 (55)",
+      "image": "images/deals-2026-12-14-us-polo-assn-men-anton-5-0-sneakers-tan.jpg",
+      "buy": "https://ajiio.in/e20GJ5O",
+      "added": "2026-12-14"
+    },
+    {
+      "id": "2026-12-14-avaasa-women-floral-print-straight-kurta-pink",
+      "name": "AVAASA MIX N' MATCH Women Floral Print Straight Kurta (Pink)",
+      "brand": "AVAASA MIX N' MATCH",
+      "store": "AJIO",
+      "category": "Ethnic wear",
+      "price": 250,
+      "mrp": 499,
+      "discount": 50,
+      "rating": "4.2 (960)",
+      "image": "images/deals-2026-12-14-avaasa-women-floral-print-straight-kurta-pink.jpg",
+      "buy": "https://ajiio.in/z6Qctzl",
+      "added": "2026-12-14"
+    },
+    {
+      "id": "2026-12-14-fusion-women-floral-fit-flare-maxi-dress-off-white",
+      "name": "FUSION Women Floral Print Fit & Flare Maxi Dress (Off White)",
+      "brand": "FUSION",
+      "store": "AJIO",
+      "category": "Dresses",
+      "price": 750,
+      "mrp": 1499,
+      "discount": 50,
+      "rating": "4.0 (742)",
+      "image": "images/deals-2026-12-14-fusion-women-floral-fit-flare-maxi-dress-off-white.jpg",
+      "buy": "https://ajiio.in/kfJJw9d",
+      "added": "2026-12-14"
+    },
+    {
+      "id": "2026-12-14-dnmx-women-geometric-print-sweatshirt-multi",
+      "name": "DNMX Women Geometric Print Regular Fit Sweatshirt (Multi)",
+      "brand": "DNMX",
+      "store": "AJIO",
+      "category": "Winter wear",
+      "price": 650,
+      "mrp": 1299,
+      "discount": 50,
+      "rating": "4.0 (62)",
+      "image": "images/deals-2026-12-14-dnmx-women-geometric-print-sweatshirt-multi.jpg",
+      "buy": "https://ajiio.in/WvIRZ97",
+      "added": "2026-12-14"
+    },
+    {
       "id": "2026-12-13-hrx-men-mesh-running-shoes",
       "name": "HRX by Hrithik Roshan Men Mesh Running Shoes",
       "brand": "HRX by Hrithik Roshan",
@@ -1583,5 +1723,5 @@
       "added": "2026-12-10"
     }
   ],
-  "updated": "2026-12-13"
+  "updated": "2026-12-14"
 }
