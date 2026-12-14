@@ -247,10 +247,26 @@
   .sk-line.short { width:55%; } .sk-line.mid { width:78%; } .sk-line.price { width:42%; height:20px; margin-top:4px; }
   .sk-img,.sk-line { background:linear-gradient(100deg,var(--img-bg) 40%,var(--line) 50%,var(--img-bg) 60%); background-size:220% 100%; animation:sk-shimmer 1.25s ease-in-out infinite; }
   @keyframes sk-shimmer { 0%{background-position:110% 0} 100%{background-position:-110% 0} }
+  .load-more { display:flex; flex-direction:column; align-items:center; gap:12px; padding:28px 0 8px; color:var(--muted); font:700 13px var(--sans); text-align:center; }
+  .load-more[hidden] { display:none; }
+  .spinner { width:42px; height:42px; border-radius:50%; border:4px solid var(--line); border-top-color:var(--red); border-right-color:var(--gold); animation:spin .8s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .load-more-btn { border:1px solid var(--line); background:var(--chip-bg); color:var(--ink); border-radius:999px; padding:11px 22px; font:800 13px var(--sans); cursor:pointer; }
+  .load-more-btn:hover { border-color:var(--gold); }
   .loaded-in { animation:loaded-in .45s cubic-bezier(.2,.8,.2,1) both; }
   @keyframes loaded-in { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:none} }
   @media (prefers-reduced-motion:reduce) { .load-bar::before,.sk-img,.sk-line,.loaded-in{animation:none!important} }
   @media (prefers-reduced-motion:reduce) { *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none} }
+  /* E-commerce polish */
+  .trust-strip { max-width:1600px; margin:2px auto 4px; padding:10px clamp(16px,3vw,40px); display:flex; flex-wrap:wrap; gap:8px 22px; color:var(--muted); font-size:12.5px; font-weight:800; letter-spacing:.01em; }
+  .card,.combo-card { box-shadow:0 1px 2px rgba(30,25,18,.05),0 10px 28px rgba(30,25,18,.05); }
+  .card .price,.combo-item .price,.combo-total b { font-variant-numeric:tabular-nums; }
+  .card .name { min-height:2.7em; }
+  .card .buy,.combo-item .buy { min-height:46px; display:flex; align-items:center; justify-content:center; }
+  .chip.active,.store-btn.active { box-shadow:0 7px 18px rgba(23,23,23,.16); }
+  .section-head h2 { text-wrap:balance; }
+  .grid { gap:18px; }
+  @media (max-width:640px) { .trust-strip{gap:6px 14px;font-size:11.5px;padding-top:4px}.card .name{min-height:2.7em}.grid{gap:11px} }
 
 </style>
 </head>
@@ -279,6 +295,7 @@
     <div class="stat updated-stat"><strong id="updated">Updated —</strong><span>researched daily</span></div>
   </div>
 </section>
+<div class="trust-strip" aria-label="Why shop here"><span>✓ Prices checked daily</span><span>★ 4.0+ rated picks</span><span>▣ Checkout on Myntra · AJIO · Flipkart</span><span>↻ Fresh deals every day</span></div>
 <p class="feed-note" id="feedNote" hidden></p>
 <main class="wrap">
   <div class="section-head"><div><h2>Top 5 recommended</h2><p>Our strongest picks this week.</p></div><span class="section-badge">Best value first</span></div>
@@ -314,6 +331,11 @@
     </div>
   </div>
   <div class="grid" id="grid" aria-busy="true"><div class="skel" aria-hidden="true"><div class="sk-img"></div><div class="sk-body"><div class="sk-line short"></div><div class="sk-line mid"></div><div class="sk-line price"></div></div></div><div class="skel" aria-hidden="true"><div class="sk-img"></div><div class="sk-body"><div class="sk-line short"></div><div class="sk-line mid"></div><div class="sk-line price"></div></div></div><div class="skel" aria-hidden="true"><div class="sk-img"></div><div class="sk-body"><div class="sk-line short"></div><div class="sk-line mid"></div><div class="sk-line price"></div></div></div><div class="skel" aria-hidden="true"><div class="sk-img"></div><div class="sk-body"><div class="sk-line short"></div><div class="sk-line mid"></div><div class="sk-line price"></div></div></div><div class="skel" aria-hidden="true"><div class="sk-img"></div><div class="sk-body"><div class="sk-line short"></div><div class="sk-line mid"></div><div class="sk-line price"></div></div></div><div class="skel" aria-hidden="true"><div class="sk-img"></div><div class="sk-body"><div class="sk-line short"></div><div class="sk-line mid"></div><div class="sk-line price"></div></div></div><div class="skel" aria-hidden="true"><div class="sk-img"></div><div class="sk-body"><div class="sk-line short"></div><div class="sk-line mid"></div><div class="sk-line price"></div></div></div><div class="skel" aria-hidden="true"><div class="sk-img"></div><div class="sk-body"><div class="sk-line short"></div><div class="sk-line mid"></div><div class="sk-line price"></div></div></div><div class="skel" aria-hidden="true"><div class="sk-img"></div><div class="sk-body"><div class="sk-line short"></div><div class="sk-line mid"></div><div class="sk-line price"></div></div></div><div class="skel" aria-hidden="true"><div class="sk-img"></div><div class="sk-body"><div class="sk-line short"></div><div class="sk-line mid"></div><div class="sk-line price"></div></div></div></div>
+  <div class="load-more" id="loadMore" hidden>
+    <div class="spinner" id="loadSpinner" aria-hidden="true"></div>
+    <div id="loadMoreText" role="status" aria-live="polite">Loading more deals…</div>
+    <button type="button" class="load-more-btn" id="loadMoreBtn">Load more deals</button>
+  </div>
 </main>
 <section class="join"><div class="join-inner">
   <div><h2>Get the best deals first</h2><p>Join SALES N DEALS on Telegram.</p></div>
@@ -335,6 +357,11 @@ var query = "";
 var sortBy = "recommended";
 var activeStore = "All";
 var activeDept = "For You";
+var PAGE_SIZE = 24;
+var shownCount = 0;
+var currentList = [];
+var currentUpdated = "";
+var loadingMore = false;
 
 function esc(s) {
   return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -536,16 +563,29 @@ function renderTopPicks(updated) {
   });
   document.getElementById('topPicks').innerHTML = picked.map(function (d, i) { return productCard(d, updated, i + 1); }).join('');
 }
+var revealIO = null;
+function revealSweep() {
+  var limit = window.innerHeight + 600;
+  document.querySelectorAll('.reveal:not(.visible)').forEach(function (el) {
+    if (el.getBoundingClientRect().top < limit) el.classList.add('visible');
+  });
+}
 function observeReveals() {
   var items = document.querySelectorAll('.reveal:not(.visible)');
   if (!('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('visible'); }); return; }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) { entry.target.classList.add('visible'); io.unobserve(entry.target); }
-    });
-  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
-  items.forEach(function (el, i) { el.style.transitionDelay = Math.min(i % 5, 4) * 45 + 'ms'; io.observe(el); });
+  if (!revealIO) {
+    revealIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { entry.target.classList.add('visible'); revealIO.unobserve(entry.target); }
+      });
+    }, { threshold: 0, rootMargin: '600px 0px 600px 0px' });
+  }
+  items.forEach(function (el, i) { el.style.transitionDelay = Math.min(i % 5, 4) * 45 + 'ms'; revealIO.observe(el); });
+  revealSweep();
+  setTimeout(revealSweep, 700);
 }
+window.addEventListener('scroll', revealSweep, { passive: true });
+window.addEventListener('resize', revealSweep);
 
 var DEPARTMENTS = [
   { name: "For You", cats: null, icon: '<path d="M6 8h15l-1.5 9h-12z"/><path d="M6 8L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/>' },
@@ -634,6 +674,56 @@ function renderCombos(combos) {
     }
   }
 }
+function skeletonCards(n) {
+  var s = '<div class="skel" aria-hidden="true"><div class="sk-img"></div><div class="sk-body"><div class="sk-line short"></div><div class="sk-line mid"></div><div class="sk-line price"></div></div></div>';
+  return new Array(n + 1).join(s);
+}
+function updateLoadMore() {
+  var wrap = document.getElementById("loadMore");
+  if (!wrap) return;
+  var total = currentList.length;
+  document.getElementById("count").innerHTML = "Showing <b>" + shownCount + "</b> of <b>" + total + "</b> products";
+  if (!total) { wrap.hidden = true; return; }
+  wrap.hidden = false;
+  var done = shownCount >= total;
+  document.getElementById("loadSpinner").hidden = done;
+  document.getElementById("loadMoreBtn").hidden = done;
+  document.getElementById("loadMoreText").textContent = done
+    ? "You've seen all " + total + " deals."
+    : "Loading more deals… " + shownCount + " of " + total + " shown";
+}
+function appendNextPage(n) {
+  var grid = document.getElementById("grid");
+  var next = currentList.slice(shownCount, shownCount + n);
+  if (!next.length) { updateLoadMore(); return; }
+  grid.insertAdjacentHTML("beforeend", next.map(function (d) { return productCard(d, currentUpdated, 0); }).join(""));
+  shownCount += next.length;
+  observeReveals();
+  updateLoadMore();
+}
+function loadMoreDeals() {
+  if (loadingMore || shownCount >= currentList.length) return;
+  loadingMore = true;
+  updateLoadMore();
+  var grid = document.getElementById("grid");
+  grid.insertAdjacentHTML("beforeend", '<div class="skel load-skel" aria-hidden="true"><div class="sk-img"></div><div class="sk-body"><div class="sk-line short"></div><div class="sk-line mid"></div><div class="sk-line price"></div></div></div>'.repeat(4));
+  setTimeout(function () {
+    grid.querySelectorAll(".load-skel").forEach(function (el) { el.remove(); });
+    appendNextPage(PAGE_SIZE);
+    loadingMore = false;
+    updateLoadMore();
+  }, 450);
+}
+(function () {
+  var btn = document.getElementById("loadMoreBtn");
+  if (btn) btn.addEventListener("click", loadMoreDeals);
+  var wrap = document.getElementById("loadMore");
+  if (wrap && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) loadMoreDeals();
+    }, { rootMargin: "800px 0px" }).observe(wrap);
+  }
+})();
 function render(updated) {
   document.getElementById("updated").textContent = "Updated " + fmtDate(updated);
   document.getElementById("productCount").textContent = allDeals.length;
@@ -670,11 +760,20 @@ function render(updated) {
   });
   else if (sortBy === "newest") list.sort(function (a, b) { return (b.added || "").localeCompare(a.added || ""); });
   else list.sort(function (a, b) { return dealScore(b) - dealScore(a); });
-  document.getElementById("count").innerHTML = "Showing <b>" + list.length + "</b> of <b>" + allDeals.length + "</b> products";
+  currentList = list;
+  currentUpdated = updated;
+  shownCount = 0;
   var grid = document.getElementById("grid");
-  if (!list.length) { grid.innerHTML = '<p class="empty">No deals match your search.<br><button class="clear-search" type="button">Clear search</button></p>'; return; }
-  grid.innerHTML = list.map(function (d) { return productCard(d, updated, 0); }).join("");
-  observeReveals();
+  if (!list.length) {
+    document.getElementById("count").innerHTML = "Showing <b>0</b> of <b>" + allDeals.length + "</b> products";
+    grid.innerHTML = '<p class="empty">No deals match your search.<br><button class="clear-search" type="button">Clear search</button></p>';
+    updateLoadMore();
+    return;
+  }
+  grid.innerHTML = "";
+  var wantAll = false;
+  try { wantAll = !!new URLSearchParams(location.search).get("product") && !window.__productDeepLinkDone; } catch (e) {}
+  appendNextPage(wantAll ? list.length : PAGE_SIZE);
   if (!window.__productDeepLinkDone) {
     var wantP = null;
     try { wantP = new URLSearchParams(location.search).get("product"); } catch (e) {}
