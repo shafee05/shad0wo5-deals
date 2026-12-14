@@ -1,6 +1,34 @@
 {
   "deals": [
     {
+      "id": "2026-12-14-frodiox-aluminium-foldable-laptop-stand-fr21",
+      "name": "Frodiox Aluminium Foldable Laptop Stand FR21 (6 Adjustable Angles)",
+      "brand": "Frodiox",
+      "store": "Flipkart",
+      "category": "Desk setup",
+      "price": 248,
+      "mrp": 1299,
+      "discount": 81,
+      "rating": "3.7 (2,083)",
+      "image": "images/deals-2026-12-14-frodiox-aluminium-foldable-laptop-stand-fr21.jpg",
+      "buy": "https://www.flipkart.com/frodiox-aluminum-6-adjustable-foldable-portable-laptop-stand-desktop-tablet-fr21-aluminium-height-compatible-universal-laptops/p/itm83d480a9f08f1?pid=LASHNYQGKJPWZN5W",
+      "added": "2026-12-14"
+    },
+    {
+      "id": "2026-12-14-eshaaver-anime-printed-desk-mat-mousepad",
+      "name": "Eshaaver Anime Printed Desk Mat / Mousepad (60 x 30 cm)",
+      "brand": "Eshaaver",
+      "store": "Flipkart",
+      "category": "Desk setup",
+      "price": 157,
+      "mrp": 940,
+      "discount": 83,
+      "rating": "4.3 (767)",
+      "image": "images/deals-2026-12-14-eshaaver-anime-printed-desk-mat-mousepad.jpg",
+      "buy": "https://www.flipkart.com/eshaaver-desktop-mat-one-piece-anime-printed-spill-proof-mousepad-non-slip-base/p/itm1256b4a53864b?pid=ACCHA4FHTJBVZBSF",
+      "added": "2026-12-14"
+    },
+    {
       "id": "2026-12-14-red-tape-men-mesh-running-shoes",
       "name": "Red Tape Men Mesh Running Shoes",
       "brand": "Red Tape",
