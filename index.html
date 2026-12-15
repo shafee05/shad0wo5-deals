@@ -695,6 +695,9 @@
   .combo-card.trio .combo-item .price s{display:block;font-size:10.5px}
   .combo-card.trio .combo-item .buy{font-size:11px;padding:9px 3px}
   .combo-card.trio .combo-plus{width:22px;height:22px;flex-basis:22px;font-size:14px}
+  /* Combo deep links (?combo=... / #combo-...): opened combo is ringed */
+  .combo-card{scroll-margin-top:96px}
+  .combo-card.shared-highlight{outline:3px solid #c97b3f;outline-offset:3px;box-shadow:0 0 0 6px rgba(201,123,63,.28),var(--clay)}
 </style>
 </head>
 <body>
@@ -1054,10 +1057,101 @@ function renderDeptBar() {
       + "<span>" + dep.name + '</span><span class="dept-count">' + n + " deals</span></button>";
   }).join("");
 }
+
+/* ---- Combo deep links -------------------------------------------------
+   A shared combo link (?combo=<slug>--<slug> or #combo-<slug>--<slug>)
+   must open exactly that combo: highlighted, scrolled into view on both
+   axes (page + mobile carousel), never left at the page top. Matching is
+   order-insensitive and accepts image slugs, product ids (with or without
+   the date prefix) and older links naming a subset (e.g. the 2-item desk
+   link now matches the stand + mat + wallet trio). A combo that has
+   rotated out of today's five is rebuilt from the catalogue and shown
+   first, so an old shared link still opens that exact combo. */
+function comboWant() {
+  var want = null;
+  try { want = new URLSearchParams(location.search).get("combo"); } catch (e) {}
+  if (!want && location.hash.indexOf("#combo-") === 0) {
+    try { want = decodeURIComponent(location.hash.slice(7)); } catch (e) { want = location.hash.slice(7); }
+  }
+  return want ? want.replace(/^combo-/, "") : null;
+}
+function dealAliases(d) {
+  var id = d.id || "";
+  return [id, id.replace(/^\d{4}-\d{2}-\d{2}-/, ""), comboImgSlug(d)];
+}
+function tokenMatchesDeal(tok, d) {
+  return dealAliases(d).some(function (a) {
+    return a && (a === tok || a.indexOf(tok) !== -1 || tok.indexOf(a) !== -1);
+  });
+}
+function comboMatchesWant(items, tokens) {
+  return tokens.length > 0 && tokens.every(function (tok) {
+    return items.some(function (d) { return tokenMatchesDeal(tok, d); });
+  });
+}
+function scrollComboIntoView(card) {
+  var grid = card.closest ? card.closest(".combo-grid") : null;
+  if (grid && grid.scrollWidth > grid.clientWidth + 4) {
+    var gr = grid.getBoundingClientRect(), cr = card.getBoundingClientRect();
+    grid.scrollLeft += (cr.left - gr.left) - 8;
+  }
+  var bar = document.querySelector(".appbar");
+  var offset = (bar ? bar.offsetHeight : 0) + 14;
+  var y = window.scrollY + card.getBoundingClientRect().top - offset;
+  /* "instant" overrides the page CSS smooth-scroll, which otherwise
+     leaves a direct combo link sitting at the top of the page. */
+  window.scrollTo({ top: Math.max(0, y), behavior: "instant" });
+}
+function focusSharedCombo(sec) {
+  var want = comboWant();
+  if (!want) return;
+  var tokens = want.split("--").filter(Boolean);
+  var cards = sec.querySelectorAll(".combo-card");
+  var card = null;
+  cards.forEach(function (c) {
+    if (card) return;
+    var slugs = (c.getAttribute("data-combo") || "").split("--");
+    var hit = tokens.every(function (tok) {
+      return slugs.some(function (sl) { return sl === tok || sl.indexOf(tok) !== -1 || tok.indexOf(sl) !== -1; });
+    });
+    if (hit) card = c;
+  });
+  if (!card) return;
+  card.classList.add("visible", "shared-highlight");
+  if (window.__comboFocusedWant === want) return; /* re-render: keep ring, no re-scroll */
+  window.__comboFocusedWant = want;
+  var userMoved = false;
+  ["wheel", "touchstart", "pointerdown", "keydown"].forEach(function (ev) {
+    window.addEventListener(ev, function () { userMoved = true; }, { once: true, passive: true });
+  });
+  [0, 120, 400, 900, 1600].forEach(function (ms) {
+    setTimeout(function () { if (!userMoved && card.isConnected) scrollComboIntoView(card); }, ms);
+  });
+}
+window.addEventListener("hashchange", function () {
+  window.__comboFocusedWant = null;
+  var sec = document.getElementById("combo-section");
+  if (sec) focusSharedCombo(sec);
+});
 function renderCombos(combos) {
   var sec = document.getElementById("combo-section");
   if (!combos || !combos.length) { sec.innerHTML = ""; sec.style.display = "none"; return; }
   sec.style.display = "";
+  var wantCombo = comboWant();
+  if (wantCombo && allDeals.length) {
+    var wantTokens = wantCombo.split("--").filter(Boolean);
+    var present = combos.some(function (pair) {
+      return comboMatchesWant(pair.slice(0, pair.length - 1), wantTokens);
+    });
+    if (!present) {
+      var matched = [];
+      wantTokens.forEach(function (tok) {
+        var d = allDeals.filter(function (x) { return tokenMatchesDeal(tok, x); })[0];
+        if (d && matched.indexOf(d) === -1) matched.push(d);
+      });
+      if (matched.length >= 2) combos = [matched.concat([null])].concat(combos);
+    }
+  }
   sec.innerHTML = ''
     + '<div class="combo-grid">' + combos.map(function (pair) {
       var items = pair.slice(0, pair.length - 1), poster = pair[pair.length - 1];
@@ -1106,19 +1200,7 @@ function renderCombos(combos) {
     cg.addEventListener("scroll", updateComboCount, { passive: true });
     updateComboCount();
   }
-  if (!window.__comboDeepLinkDone) {
-    var want = null;
-    try { want = new URLSearchParams(location.search).get("combo"); } catch (e) {}
-    if (!want && location.hash.indexOf("#combo-") === 0) want = location.hash.slice(7);
-    if (want) {
-      var card = sec.querySelector('[data-combo="' + want.replace(/"/g, "") + '"]');
-      if (card) {
-        window.__comboDeepLinkDone = true;
-        card.classList.add("visible", "shared-highlight");
-        setTimeout(function () { card.scrollIntoView({ behavior: "smooth", block: "center" }); }, 350);
-      }
-    }
-  }
+  focusSharedCombo(sec);
 }
 function skeletonCards(n) {
   var s = '<div class="skel" aria-hidden="true"><div class="sk-img"></div><div class="sk-body"><div class="sk-line short"></div><div class="sk-line mid"></div><div class="sk-line price"></div></div></div>';
@@ -1237,7 +1319,9 @@ document.addEventListener("click", function (e) {
   var b = e.target.closest("[data-share-combo],[data-share-product]");
   if (!b) return;
   var isProduct = b.hasAttribute("data-share-product");
-  var url = location.origin + location.pathname + (isProduct ? "?product=" : "?combo=") + encodeURIComponent(b.getAttribute(isProduct ? "data-share-product" : "data-share-combo"));
+  var shareSlug = b.getAttribute(isProduct ? "data-share-product" : "data-share-combo");
+  var url = location.origin + location.pathname + (isProduct ? "?product=" : "?combo=") + encodeURIComponent(shareSlug)
+    + (isProduct ? "" : "#combo-" + encodeURIComponent(shareSlug));
   var title = b.getAttribute("data-share-title") || "SHAD0WO5 Deals";
   if (navigator.share) { navigator.share({ title: title, text: title, url: url }).catch(function () {}); return; }
   var done = function () { var label = b.querySelector("span") || b; var old = label.textContent; label.textContent = "Link copied"; setTimeout(function () { label.textContent = old; }, 1800); };
