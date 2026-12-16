@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5eee3">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1d130d">
 <script>(function(){try{var t=localStorage.getItem("deals-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <title>SHAD0WO5 Deals — Top 5, 5 Combos & Daily Deals</title>
 <meta name="description" content="Daily researched deals with Top 5 picks and 5 combos, ranked by discount, price and ratings. Branded, 4.0+ rated, trusted-store checkout.">
@@ -16,15 +18,20 @@
 <meta property="og:image:alt" content="SHAD0WO5 Deals — Top 5 picks, 5 combos and daily deals, with the Warm Sand Cocoa Copper clay S-bolt logo on a warm sand, cocoa and copper clay background">
 <meta property="og:url" content="https://shad0wo5-deals.vercel.app/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="SHAD0WO5 Deals">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image:type" content="image/jpeg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SHAD0WO5 Deals — Top 5, 5 Combos & Daily Deals">
 <meta name="twitter:description" content="Daily researched deals with Top 5 picks and 5 combos, ranked by discount, price and ratings. Branded, 4.0+ rated, trusted-store checkout.">
 <meta name="twitter:image" content="https://shad0wo5-deals.vercel.app/og-image.jpg?v=sand-cocoa-copper-logo-20261215">
 <meta name="twitter:image:alt" content="SHAD0WO5 Deals — Top 5 picks, 5 combos and daily deals, with the Warm Sand Cocoa Copper clay S-bolt logo on a warm sand, cocoa and copper clay background">
 <link rel="canonical" href="https://shad0wo5-deals.vercel.app/">
-<link rel="icon" type="image/png" href="images/favicon-shad0wo5-deals.png?v=variant5-20261215">
+<link rel="icon" type="image/png" sizes="64x64" href="images/favicon-shad0wo5-deals.png?v=variant5-20261215">
+<link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="robots" content="index,follow">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"SHAD0WO5 Deals","url":"https://shad0wo5-deals.vercel.app/","description":"Weekly Myntra, AJIO and Flipkart deals ranked by discount, price and ratings."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"SHAD0WO5 Deals","url":"https://shad0wo5-deals.vercel.app/","inLanguage":"en-IN","description":"Daily researched Myntra, AJIO and Flipkart deals with Top 5 picks and 5 combos, ranked by discount, price and ratings."}</script>
 <!-- Google Analytics — consent-gated (16 Dec 2026): the gtag script and its
      config load only after the visitor accepts cookies (or a saved
      "accepted" choice exists). Nothing analytics-related loads before that. -->
@@ -742,9 +749,15 @@
   .foot-links a,.foot-cookie-btn{color:var(--muted);font:inherit;font-size:12px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
   .foot-cookie-btn{background:none;border:0;padding:0;cursor:pointer}
   @media(max-width:600px){.cookie-card{bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:18px}}
+  /* Professional pass (16 Dec 2026): skip link + footer nav */
+  .skip-link{position:absolute;left:16px;top:-60px;z-index:100;background:#3a2316;color:#fff8ec;padding:12px 20px;border-radius:999px;font-weight:700;text-decoration:none;transition:top .2s}
+  .skip-link:focus-visible{top:12px;outline:3px solid #b87333;outline-offset:3px}
+  .foot-nav{display:inline-flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .foot-disclosure{max-width:640px;line-height:1.55}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to deals</a>
 <div class="load-bar" id="loadBar" aria-hidden="true"></div>
 <header class="appbar">
   <div class="appbar-inner">
@@ -776,7 +789,7 @@
   </div>
 </section>
 <p class="feed-note" id="feedNote" hidden></p>
-<main class="wrap">
+<main class="wrap" id="main" tabindex="-1">
   <div class="section-head" id="topSection"><div><h2>Top 5 this week</h2></div><p>Ranked by discount, rating and reviews</p></div>
   <section class="top-grid" id="topPicks" aria-label="Top five recommended deals" aria-busy="true"><div class="skel" aria-hidden="true"><div class="sk-img"></div><div class="sk-body"><div class="sk-line short"></div><div class="sk-line mid"></div><div class="sk-line price"></div></div></div><div class="skel" aria-hidden="true"><div class="sk-img"></div><div class="sk-body"><div class="sk-line short"></div><div class="sk-line mid"></div><div class="sk-line price"></div></div></div><div class="skel" aria-hidden="true"><div class="sk-img"></div><div class="sk-body"><div class="sk-line short"></div><div class="sk-line mid"></div><div class="sk-line price"></div></div></div><div class="skel" aria-hidden="true"><div class="sk-img"></div><div class="sk-body"><div class="sk-line short"></div><div class="sk-line mid"></div><div class="sk-line price"></div></div></div><div class="skel" aria-hidden="true"><div class="sk-img"></div><div class="sk-body"><div class="sk-line short"></div><div class="sk-line mid"></div><div class="sk-line price"></div></div></div></section>
 
@@ -802,12 +815,12 @@
         </select>
       </label>
       <div class="store-toggle" role="group" aria-label="Filter by store">
-        <button type="button" class="store-btn active" data-store="All">All stores</button>
-        <button type="button" class="store-btn" data-store="Myntra">Myntra</button>
-        <button type="button" class="store-btn" data-store="AJIO">AJIO</button>
-        <button type="button" class="store-btn" data-store="Flipkart">Flipkart</button>
+        <button type="button" class="store-btn active" data-store="All" aria-pressed="true">All stores</button>
+        <button type="button" class="store-btn" data-store="Myntra" aria-pressed="false">Myntra</button>
+        <button type="button" class="store-btn" data-store="AJIO" aria-pressed="false">AJIO</button>
+        <button type="button" class="store-btn" data-store="Flipkart" aria-pressed="false">Flipkart</button>
       </div>
-      <span class="result-count" id="count"></span>
+      <span class="result-count" id="count" role="status" aria-live="polite"></span>
     </div>
   </div>
   <div class="grid" id="grid" aria-busy="true"><div class="skel" aria-hidden="true"><div class="sk-img"></div><div class="sk-body"><div class="sk-line short"></div><div class="sk-line mid"></div><div class="sk-line price"></div></div></div><div class="skel" aria-hidden="true"><div class="sk-img"></div><div class="sk-body"><div class="sk-line short"></div><div class="sk-line mid"></div><div class="sk-line price"></div></div></div><div class="skel" aria-hidden="true"><div class="sk-img"></div><div class="sk-body"><div class="sk-line short"></div><div class="sk-line mid"></div><div class="sk-line price"></div></div></div><div class="skel" aria-hidden="true"><div class="sk-img"></div><div class="sk-body"><div class="sk-line short"></div><div class="sk-line mid"></div><div class="sk-line price"></div></div></div><div class="skel" aria-hidden="true"><div class="sk-img"></div><div class="sk-body"><div class="sk-line short"></div><div class="sk-line mid"></div><div class="sk-line price"></div></div></div><div class="skel" aria-hidden="true"><div class="sk-img"></div><div class="sk-body"><div class="sk-line short"></div><div class="sk-line mid"></div><div class="sk-line price"></div></div></div><div class="skel" aria-hidden="true"><div class="sk-img"></div><div class="sk-body"><div class="sk-line short"></div><div class="sk-line mid"></div><div class="sk-line price"></div></div></div><div class="skel" aria-hidden="true"><div class="sk-img"></div><div class="sk-body"><div class="sk-line short"></div><div class="sk-line mid"></div><div class="sk-line price"></div></div></div><div class="skel" aria-hidden="true"><div class="sk-img"></div><div class="sk-body"><div class="sk-line short"></div><div class="sk-line mid"></div><div class="sk-line price"></div></div></div><div class="skel" aria-hidden="true"><div class="sk-img"></div><div class="sk-body"><div class="sk-line short"></div><div class="sk-line mid"></div><div class="sk-line price"></div></div></div></div>
@@ -822,13 +835,13 @@
   <a class="tg" href="https://t.me/sales_n_deals" target="_blank" rel="noopener">Join Telegram</a>
 </div></section>
 <footer><div class="foot-inner">
-  <span>© SHAD0WO5 Deals</span>
-  <span>Prices can change. Checkout is on Myntra, AJIO or Flipkart. Affiliate links may earn a commission at no extra cost to you.</span>
-  <span class="foot-links"><button type="button" class="foot-cookie-btn" id="cookieChoicesBtn">Cookie choices</button><a href="privacy.html">Privacy</a></span>
+  <span>© <span id="footYear">2026</span> SHAD0WO5 Deals. All rights reserved.</span>
+  <span class="foot-disclosure"><strong>Affiliate disclosure:</strong> Buy links on this site may be affiliate links. If you buy through them, we may earn a commission at no extra cost to you. Prices, discounts and availability can change at any time and may differ at checkout — please check the final price on the store (Myntra, AJIO or Flipkart) before you buy. SHAD0WO5 Deals does not sell products or handle orders, payments, delivery or returns.</span>
+  <nav class="foot-links foot-nav" aria-label="Footer"><a href="about">About</a><a href="about#contact">Contact</a><a href="terms">Terms</a><a href="privacy">Privacy</a><button type="button" class="foot-cookie-btn" id="cookieChoicesBtn">Cookie choices</button></nav>
 </div></footer>
 <div class="cookie-card" id="cookieCard" role="dialog" aria-label="Cookie choice" hidden>
   <h2>Cookies, your choice</h2>
-  <p>We use analytics cookies to understand visits and improve this site. They load only if you accept. Essential storage keeps your choice and site settings. <a href="privacy.html">Privacy</a></p>
+  <p>We use analytics cookies to understand visits and improve this site. They load only if you accept. Essential storage keeps your choice and site settings. <a href="privacy">Privacy</a></p>
   <div class="cookie-row">
     <button type="button" class="cookie-btn cookie-accept" id="cookieAccept">Accept</button>
     <button type="button" class="cookie-btn cookie-decline" id="cookieDecline">Decline</button>
@@ -1037,7 +1050,7 @@ function productCard(d, updated, rank) {
   var save = Number(d.mrp) - Number(d.price);
   var why = '';
   return '<article class="card reveal' + (rank ? ' top-card' : '') + '" data-product-id="' + esc(d.id) + '">'
-    + '<div class="img"><img src="' + esc(d.image) + '" alt="' + esc(d.name) + '" loading="lazy">'
+    + '<div class="img"><img src="' + esc(d.image) + '" alt="' + esc(d.name) + '" width="800" height="1000" loading="lazy" decoding="async">'
     + '<span class="off">' + esc(d.discount) + '% OFF</span>'
     + (rank ? '<span class="rank" aria-label="Rank ' + rank + '">No. ' + rank + '</span>' : (isNew ? '<span class="new-ribbon">NEW</span>' : '')) + '</div>'
     + '<div class="body"><div class="brand">' + esc(d.brand) + ' <span class="store">· ' + esc(d.store) + '</span></div>'
@@ -1212,13 +1225,13 @@ function renderCombos(combos) {
       var total = items.reduce(function (s, d) { return s + Number(d.price); }, 0);
       var save = items.reduce(function (s, d) { return s + Number(d.mrp) - Number(d.price); }, 0);
       function cimg(d) {
-        return '<div class="combo-img"><img src="' + esc(d.image) + '" alt="' + esc(d.name) + '" loading="lazy">'
+        return '<div class="combo-img"><img src="' + esc(d.image) + '" alt="' + esc(d.name) + '" width="800" height="1000" loading="lazy" decoding="async">'
           + '<span class="off">' + esc(d.discount) + '% OFF</span></div>';
       }
       var imgsRow = items.map(cimg).join('<span class="combo-plus">+</span>');
       var hero;
       if (poster) {
-        hero = '<div class="combo-hero"><img src="' + esc(poster) + '" alt="' + esc(items.map(function (d) { return d.name; }).join(" + ")) + '" loading="lazy" onerror="this.parentNode.hidden=true;var s=this.parentNode.nextElementSibling;if(s){s.hidden=false;}"></div>'
+        hero = '<div class="combo-hero"><img src="' + esc(poster) + '" alt="' + esc(items.map(function (d) { return d.name; }).join(" + ")) + '" width="800" height="1000" loading="lazy" decoding="async" onerror="this.parentNode.hidden=true;var s=this.parentNode.nextElementSibling;if(s){s.hidden=false;}"></div>'
           + '<div class="combo-imgs" hidden>' + imgsRow + "</div>";
       } else {
         hero = '<div class="combo-imgs">' + imgsRow + "</div>";
@@ -1484,7 +1497,7 @@ document.querySelector(".store-toggle").addEventListener("click", function (e) {
   if (!b) return;
   activeStore = b.getAttribute("data-store");
   var btns = document.querySelectorAll(".store-btn");
-  for (var i = 0; i < btns.length; i++) btns[i].classList.toggle("active", btns[i] === b);
+  for (var i = 0; i < btns.length; i++) { btns[i].classList.toggle("active", btns[i] === b); btns[i].setAttribute("aria-pressed", btns[i] === b ? "true" : "false"); }
   render(window.__UPDATED__);
 });
 document.getElementById("grid").addEventListener("click", function (e) {
@@ -1579,6 +1592,7 @@ fetch("deals.json?t=" + Date.now(), { cache: "no-store" })
 </script>
 <script>
 (function () {
+  var fy = document.getElementById('footYear'); if (fy) fy.textContent = new Date().getFullYear();
   var KEY = 'cookie-choice-deals';
   var card = document.getElementById('cookieCard');
   if (!card) return;
