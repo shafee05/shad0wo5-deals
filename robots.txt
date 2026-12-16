@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shad0wo5-deals.vercel.app/sitemap.xml
