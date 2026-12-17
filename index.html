@@ -756,6 +756,90 @@
   .skip-link:focus-visible{top:12px;outline:3px solid #b87333;outline-offset:3px}
   .foot-nav{display:inline-flex;gap:16px;align-items:center;flex-wrap:wrap}
   .foot-disclosure{max-width:640px;line-height:1.55}
+
+  /* Animation polish (local staging, 17 Dec 2026): press .97, popover
+     .95 from origin, stagger 30ms capped, exits shorter, transform/
+     opacity only (empty collapse also animates its own box),
+     theme reveal from the toggle, reduced-motion off. */
+  .buy:active,.share-btn:active,.combo-share:active,.chip:active,
+  .store-btn:active,.dept-btn:active,.quick-btn:active,.tg:active,
+  .theme-toggle:active,.strip-arrow:active:not(:disabled),
+  .load-more-btn:active,.clear-search:active,.cookie-btn:active,
+  .to-top:active{transform:scale(.97)}
+  .buy,.share-btn,.combo-share,.chip,.store-btn,.dept-btn,.quick-btn,
+  .tg,.theme-toggle,.strip-arrow,.load-more-btn,.clear-search,
+  .cookie-btn,.to-top{transition:transform .12s ease-out,background-color .18s,border-color .18s,color .18s,box-shadow .18s}
+  .reveal.visible{transition:opacity .22s ease,transform .22s cubic-bezier(.22,.8,.3,1)}
+  /* Card images: skeleton in the exact image bounds, fade in on load. */
+  .card .img::before,.combo-img::before,.combo-hero::before{content:"";position:absolute;inset:0;z-index:0;
+    background:linear-gradient(100deg,var(--img-bg) 40%,var(--line) 50%,var(--img-bg) 60%);
+    background-size:220% 100%;animation:sk-shimmer 1.25s ease-in-out infinite;transition:opacity .22s ease}
+  .card .img.img-ready::before,.combo-img.img-ready::before,.combo-hero.img-ready::before{opacity:0;animation:none}
+  .card .img img,.combo-img img,.combo-hero img{position:relative;z-index:1;opacity:0;
+    transition:opacity .22s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+  .card .img img.is-loaded,.combo-img img.is-loaded,.combo-hero img.is-loaded{opacity:1}
+  /* Empty state: grid collapses 200ms, empty rises 220ms (and back). */
+  #grid{transition:opacity .2s ease,transform .2s ease}
+  #grid.is-collapsing{opacity:0;transform:translateY(-6px) scale(.995)}
+  .empty{animation:emptyRise .22s cubic-bezier(.22,.8,.3,1) both}
+  @keyframes emptyRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  /* Cookie popover .95 from bottom, exit 140ms (shorter than entry). */
+  .cookie-card{transform-origin:50% 100%;animation:popIn .2s cubic-bezier(.22,.8,.3,1) both}
+  .cookie-card.is-closing{animation:popOut .14s ease-in both}
+  @keyframes popIn{from{opacity:0;transform:translateY(8px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+  @keyframes popOut{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(6px) scale(.95)}}
+  /* Search live feedback + elastic overscroll on swipe strips. */
+  .appbar-search input.has-query{box-shadow:var(--clay-press),0 0 0 3px rgba(184,115,51,.22)}
+  .drag-scroll,.top-grid,.combo-grid{overscroll-behavior-x:contain}
+  /* Theme reveal (View Transitions): new theme circles out of toggle. */
+  ::view-transition-old(root){animation:none}
+  ::view-transition-new(root){animation:themeReveal .45s cubic-bezier(.22,.8,.3,1) both}
+  @keyframes themeReveal{from{clip-path:circle(0 at var(--theme-x,50%) var(--theme-y,50%))}
+    to{clip-path:circle(150vmax at var(--theme-x,50%) var(--theme-y,50%))}}
+  @media (prefers-reduced-motion:reduce){
+    .card .img img,.combo-img img,.combo-hero img{opacity:1}
+    .card .img::before,.combo-img::before,.combo-hero::before{display:none}
+    #grid,.empty,.cookie-card{transition:none!important;animation:none!important}
+  }
+
+  /* Visual UX 18 audit (17 Dec 2026, local staging): simultaneous-
+     contrast text darkened for the darker clay gradient end,
+     concentric card/image corners (28-16=12, 12-8=4), balanced
+     headings, optical kerning, hanging punctuation, tabular
+     figures, shared baselines, optical centering, icon weight
+     matched to the ~1.8px effective stroke cluster, proximity
+     grouping of price+save, one copper accent (load bar + dept
+     active icon; red/green stay semantic discount/save only),
+     tinted warm neutrals, focal crop for combo photos. Clay,
+     affiliate links, identity and layout unchanged. */
+  :root{--muted:#68503f;--faint:#68503f;--save:#2f6b2c}
+  .cookie-accept{background:#9a5a24;border-color:#9a5a24;color:#fff8ec}
+  .cookie-card a{color:#9a5a24}
+  .hero h1,.section-head h2,.join h2,.cookie-card h2{text-wrap:balance;font-kerning:normal}
+  .card .name,.combo-item .name{text-wrap:pretty;font-kerning:normal}
+  body{font-kerning:normal}
+  .hero p,.foot-disclosure,.cookie-card p{text-wrap:pretty;hanging-punctuation:first last}
+  .quick-btn .q-count,.dept-btn .dept-count,.result-count,.card .rating,.card .meta,.card .added-line,.off-text,.combo-head-sub,.feed-note,.trust-strip,.stat strong{font-variant-numeric:tabular-nums}
+  .section-head{align-items:baseline}
+  .logo{align-items:baseline}.logo-mark{align-self:center}
+  .quick-btn{align-items:baseline}.quick-btn svg{align-self:center}
+  .foot-inner{align-items:baseline}
+  .card .rank{line-height:1;padding-bottom:1px}
+  .combo-plus{line-height:1;padding-bottom:2px}
+  .tg svg{transform:translateX(1px)}
+  .quick-btn svg{stroke-width:2.6}
+  .share-btn svg{stroke-width:2.8}
+  .card .img{border-radius:12px}
+  .card .img img{border-radius:4px;object-position:50% 50%}
+  .combo-img{border-radius:12px}
+  .combo-img img,.combo-hero img{object-position:50% 32%}
+  .skel .sk-img{border-radius:17px}
+  .card .price{margin-top:7px}
+  .card .save{margin-top:-1px}
+  .load-bar::before{background:linear-gradient(90deg,#9a5a24,var(--gold))}
+  .dept-btn.active svg{color:var(--gold)}
+  .join p{color:#e8d9c4}
+  @media(max-width:680px){.card .img{border-radius:12px}}
 </style>
 </head>
 <body>
@@ -1065,6 +1149,14 @@ function productCard(d, updated, rank) {
     + '<button type="button" class="share-btn" data-share-product="' + esc(d.id) + '" data-share-title="' + esc(d.brand) + ' ' + esc(displayName(d)) + ' — ' + fmt(d.price) + ' (' + esc(d.discount) + '% off) on ' + esc(d.store) + '" aria-label="Share this product"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6l6.8-4.2M8.6 13.4l6.8 4.2"/></svg><span>Share</span></button></div>'
     + '</div></article>';
 }
+function armImages(root) {
+  (root || document).querySelectorAll(".card .img img,.combo-img img,.combo-hero img").forEach(function (img) {
+    if (img.dataset.armed) return; img.dataset.armed = "1";
+    function done() { img.classList.add("is-loaded"); if (img.parentNode) img.parentNode.classList.add("img-ready"); }
+    if (img.complete && img.naturalWidth) done();
+    else { img.addEventListener("load", done); img.addEventListener("error", done); }
+  });
+}
 function renderTopPicks(updated) {
   var ranked = allDeals.slice().sort(function (a, b) { return dealScore(b) - dealScore(a); });
   var picked = [], perCategory = {};
@@ -1076,6 +1168,7 @@ function renderTopPicks(updated) {
     picked.push(d);
   });
   document.getElementById('topPicks').innerHTML = picked.map(function (d, i) { return productCard(d, updated, i + 1); }).join('');
+  armImages(document.getElementById('topPicks'));
 }
 var revealIO = null;
 function revealSweep() {
@@ -1090,11 +1183,11 @@ function observeReveals() {
   if (!revealIO) {
     revealIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (entry.isIntersecting) { entry.target.classList.add('visible'); revealIO.unobserve(entry.target); }
+        if (entry.isIntersecting) { entry.target.classList.add('visible'); revealIO.unobserve(entry.target); setTimeout(function(){entry.target.style.transitionDelay='0ms';},450); }
       });
     }, { threshold: 0, rootMargin: '600px 0px 600px 0px' });
   }
-  items.forEach(function (el, i) { el.style.transitionDelay = Math.min(i % 5, 4) * 45 + 'ms'; revealIO.observe(el); });
+  items.forEach(function (el, i) { el.style.transitionDelay = Math.min(i, 6) * 30 + 'ms'; revealIO.observe(el); });
   revealSweep();
   setTimeout(revealSweep, 700);
 }
@@ -1268,6 +1361,7 @@ function renderCombos(combos) {
     cg.addEventListener("scroll", updateComboCount, { passive: true });
     updateComboCount();
   }
+  armImages(sec);
   focusSharedCombo(sec);
 }
 function skeletonCards(n) {
@@ -1293,6 +1387,7 @@ function appendNextPage(n) {
   var next = currentList.slice(shownCount, shownCount + n);
   if (!next.length) { updateLoadMore(); return; }
   grid.insertAdjacentHTML("beforeend", next.map(function (d) { return productCard(d, currentUpdated, 0); }).join(""));
+  armImages(grid);
   shownCount += next.length;
   observeReveals();
   updateLoadMore();
@@ -1320,7 +1415,7 @@ function loadMoreDeals() {
     }, { rootMargin: "800px 0px" }).observe(wrap);
   }
 })();
-function render(updated) {
+function renderNow(updated) {
   document.getElementById("updated").textContent = "Updated " + fmtDate(updated);
   document.getElementById("productCount").textContent = allDeals.length;
   renderTopPicks(updated);
@@ -1382,6 +1477,40 @@ function render(updated) {
       }
     }
   }
+}
+
+/* Empty <-> results: collapse current grid 200ms, then render (empty
+   rises 220ms via CSS; cards stagger 30ms capped). Latest call wins;
+   reduced motion and same-state renders stay instant/sync. */
+var renderTimer = null, renderPending = null;
+function render(updated) {
+  var grid = document.getElementById("grid");
+  var q = query.trim().toLowerCase();
+  var willEmpty = !allDeals.some(function (d) {
+    if (activeCat === "New this week") { if (d.added !== updated) return false; }
+    else if (activeCat !== "All" && d.category !== activeCat) return false;
+    if (activeDept !== "For You" && deptOf(d) !== activeDept) return false;
+    if (activeStore !== "All" && d.store !== activeStore) return false;
+    if (!q) return true;
+    return [d.name, d.brand, d.store, d.category].join(" ").toLowerCase().indexOf(q) !== -1;
+  });
+  var isEmpty = !!grid.querySelector(".empty");
+  var hasCards = !!grid.querySelector(".card");
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced || !grid.children.length || (willEmpty && !hasCards) || (!willEmpty && !isEmpty)) {
+    if (renderTimer) { clearTimeout(renderTimer); renderTimer = null; }
+    grid.classList.remove("is-collapsing");
+    renderNow(updated);
+    return;
+  }
+  renderPending = updated;
+  if (renderTimer) return;
+  grid.classList.add("is-collapsing");
+  renderTimer = setTimeout(function () {
+    renderTimer = null;
+    grid.classList.remove("is-collapsing");
+    renderNow(renderPending);
+  }, 200);
 }
 document.addEventListener("click", function (e) {
   var b = e.target.closest("[data-share-combo],[data-share-product]");
@@ -1488,6 +1617,7 @@ document.getElementById("chips").addEventListener("click", function (e) {
 });
 document.getElementById("search").addEventListener("input", function (e) {
   query = e.target.value;
+  e.target.classList.toggle("has-query", !!query.trim());
   render(window.__UPDATED__);
 });
 document.getElementById("sortSel").addEventListener("change", function (e) {
@@ -1546,9 +1676,18 @@ function applyFeed(feed) {
   label();
   btn.addEventListener("click", function () {
     var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    try { localStorage.setItem("deals-theme", next); } catch (e) {}
-    label();
+    function apply() {
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("deals-theme", next); } catch (e) {}
+      label();
+    }
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduced && document.startViewTransition) {
+      var r = btn.getBoundingClientRect();
+      document.documentElement.style.setProperty("--theme-x", (r.left + r.width / 2) + "px");
+      document.documentElement.style.setProperty("--theme-y", (r.top + r.height / 2) + "px");
+      document.startViewTransition(apply);
+    } else apply();
     dealsTrack("theme_toggle", { theme: next });
   });
 })();
@@ -1598,8 +1737,12 @@ fetch("deals.json?t=" + Date.now(), { cache: "no-store" })
   var KEY = 'cookie-choice-deals';
   var card = document.getElementById('cookieCard');
   if (!card) return;
-  function show() { card.hidden = false; }
-  function hide() { card.hidden = true; }
+  function show() { card.classList.remove('is-closing'); card.hidden = false; }
+  function hide() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { card.hidden = true; return; }
+    card.classList.add('is-closing');
+    setTimeout(function () { card.hidden = true; card.classList.remove('is-closing'); }, 140);
+  }
   function save(choice) {
     try { localStorage.setItem(KEY, choice); } catch (e) {}
     hide();
