@@ -840,6 +840,31 @@
   .dept-btn.active svg{color:var(--gold)}
   .join p{color:#e8d9c4}
   @media(max-width:680px){.card .img{border-radius:12px}}
+
+  /* Lightbox — Top 5 + combos only (18 Dec 2026) */
+  [data-zoom]{cursor:zoom-in;position:relative}
+  [data-zoom]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .zoom-hint{position:absolute;right:8px;bottom:8px;z-index:3;display:inline-flex;align-items:center;gap:5px;background:rgba(62,42,28,.82);color:#f7ead6;font-size:11px;font-weight:800;letter-spacing:.02em;padding:6px 10px;border-radius:999px;box-shadow:3px 4px 10px rgba(62,42,28,.35),inset 1px 1px 2px rgba(255,255,255,.35);pointer-events:none;backdrop-filter:blur(4px)}
+  .zoom-hint svg{width:13px;height:13px}
+  .lb{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(43,29,20,.78);backdrop-filter:blur(10px) saturate(1.1)}
+  .lb.open{display:flex;animation:lb-in .22s ease both}
+  @keyframes lb-in{from{opacity:0}to{opacity:1}}
+  .lb-panel{background:linear-gradient(145deg,#fdf8ee,#f0e4cf);border-radius:30px;padding:14px;max-width:min(94vw,860px);max-height:94dvh;display:flex;flex-direction:column;gap:10px;box-shadow:16px 20px 44px rgba(30,18,10,.5),-8px -8px 22px rgba(255,240,214,.14),inset 3px 3px 8px rgba(255,255,255,.8),inset -5px -6px 14px rgba(140,105,66,.25)}
+  html[data-theme="dark"] .lb-panel{background:linear-gradient(145deg,#3a2c22,#241a13);color:#f3e7d3}
+  .lb-stage{position:relative;overflow:hidden;border-radius:21px;background:#ece1cf;touch-action:none;cursor:grab;min-height:0}
+  .lb-stage:active{cursor:grabbing}
+  .lb-img{display:block;max-width:100%;max-height:calc(94dvh - 150px);width:auto;height:auto;margin:auto;object-fit:contain;transform-origin:center;user-select:none;-webkit-user-drag:none;will-change:transform}
+  .lb-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .lb-cap{flex:1 1 180px;min-width:0;font-weight:700;font-size:14px;line-height:1.35;color:var(--ink)}
+  html[data-theme="dark"] .lb-cap{color:#f3e7d3}
+  .lb-btn{border:0;cursor:pointer;background:linear-gradient(145deg,#fffaf0,#ead9bd);color:#4a3421;font:800 15px var(--sans);min-width:44px;height:44px;padding:0 14px;border-radius:15px;box-shadow:5px 6px 13px rgba(112,82,48,.28),-3px -3px 8px rgba(255,255,255,.75),inset 2px 2px 4px rgba(255,255,255,.7),inset -3px -3px 7px rgba(140,105,66,.25)}
+  .lb-btn:active{transform:translateY(1px)}
+  .lb-pct{min-width:58px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
+  .lb-buy{margin-left:auto;background:linear-gradient(145deg,#8a5630,#5f3a20);color:#fdf3e2;text-decoration:none;font-weight:800;font-size:14px;padding:13px 18px;border-radius:15px;box-shadow:6px 8px 16px rgba(80,50,26,.4),inset 2px 2px 4px rgba(255,235,205,.35)}
+  .lb-buy[hidden]{display:none}
+  body.lb-lock{overflow:hidden}
+  @media(max-width:640px){.lb{padding:10px}.lb-panel{border-radius:24px;padding:10px;max-width:96vw}.lb-img{max-height:calc(94dvh - 170px)}.lb-cap{flex-basis:100%}.lb-buy{margin-left:0;flex:1;text-align:center}}
+  @media(prefers-reduced-motion:reduce){.lb.open{animation:none}}
 </style>
 </head>
 <body>
@@ -1136,9 +1161,9 @@ function productCard(d, updated, rank) {
   var save = Number(d.mrp) - Number(d.price);
   var why = '';
   return '<article class="card reveal' + (rank ? ' top-card' : '') + '" data-product-id="' + esc(d.id) + '">'
-    + '<div class="img"><img src="' + esc(d.image) + '" alt="' + esc(d.name) + '" width="800" height="1000" loading="lazy" decoding="async">'
+    + '<div class="img"' + (rank ? ' data-zoom tabindex="0" role="button" aria-label="View larger image of ' + esc(d.name) + '" data-caption="' + esc(d.brand + ' ' + displayName(d) + ' — ' + fmt(d.price) + ' (' + d.discount + '% off) on ' + d.store) + '" data-buy="' + esc(d.buy) + '" data-buy-label="Buy on ' + esc(d.store) + '"' : '') + '><img src="' + esc(d.image) + '" alt="' + esc(d.name) + '" width="800" height="1000" loading="lazy" decoding="async">'
     + '<span class="off">' + esc(d.discount) + '% OFF</span>'
-    + (rank ? '<span class="rank" aria-label="Rank ' + rank + '">No. ' + rank + '</span>' : (isNew ? '<span class="new-ribbon">NEW</span>' : '')) + '</div>'
+    + (rank ? '<span class="rank" aria-label="Rank ' + rank + '">No. ' + rank + '</span>' + '<span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Tap to zoom</span>' : (isNew ? '<span class="new-ribbon">NEW</span>' : '')) + '</div>'
     + '<div class="body"><div class="brand">' + esc(d.brand) + ' <span class="store">· ' + esc(d.store) + '</span></div>'
     + '<div class="name">' + esc(displayName(d)) + '</div>'
     + '<div class="meta">' + esc(d.category || '') + (addedLabel(d.added, updated) ? ' · ' + esc(addedLabel(d.added, updated)) : '') + '</div>'
@@ -1320,13 +1345,13 @@ function renderCombos(combos) {
       var total = items.reduce(function (s, d) { return s + Number(d.price); }, 0);
       var save = items.reduce(function (s, d) { return s + Number(d.mrp) - Number(d.price); }, 0);
       function cimg(d) {
-        return '<div class="combo-img"><img src="' + esc(d.image) + '" alt="' + esc(d.name) + '" width="800" height="1000" loading="lazy" decoding="async">'
-          + '<span class="off">' + esc(d.discount) + '% OFF</span></div>';
+        return '<div class="combo-img" data-zoom tabindex="0" role="button" aria-label="View larger image of ' + esc(d.name) + '" data-caption="' + esc(d.brand + ' ' + displayName(d) + ' — ' + fmt(d.price) + ' (' + d.discount + '% off) on ' + d.store) + '" data-buy="' + esc(d.buy) + '" data-buy-label="Buy on ' + esc(d.store) + '"><img src="' + esc(d.image) + '" alt="' + esc(d.name) + '" width="800" height="1000" loading="lazy" decoding="async">'
+          + '<span class="off">' + esc(d.discount) + '% OFF</span>' + '<span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Tap to zoom</span>' + '</div>';
       }
       var imgsRow = items.map(cimg).join('<span class="combo-plus">+</span>');
       var hero;
       if (poster) {
-        hero = '<div class="combo-hero"><img src="' + esc(poster) + '" alt="' + esc(items.map(function (d) { return d.name; }).join(" + ")) + '" width="800" height="1000" loading="lazy" decoding="async" onerror="this.parentNode.hidden=true;var s=this.parentNode.nextElementSibling;if(s){s.hidden=false;}"></div>'
+        hero = '<div class="combo-hero" data-zoom tabindex="0" role="button" aria-label="View larger combo image" data-caption="' + esc(items.map(displayName).join(" + ") + " — Together " + fmt(total)) + '"><img src="' + esc(poster) + '" alt="' + esc(items.map(function (d) { return d.name; }).join(" + ")) + '" width="800" height="1000" loading="lazy" decoding="async" onerror="this.parentNode.hidden=true;var s=this.parentNode.nextElementSibling;if(s){s.hidden=false;}">' + '<span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Tap to zoom</span>' + '</div>'
           + '<div class="combo-imgs" hidden>' + imgsRow + "</div>";
       } else {
         hero = '<div class="combo-imgs">' + imgsRow + "</div>";
@@ -1759,6 +1784,54 @@ fetch("deals.json?t=" + Date.now(), { cache: "no-store" })
   var saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) {}
   if (saved !== 'accepted' && saved !== 'declined') show();
+})();
+</script>
+
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Product image viewer" hidden>
+  <div class="lb-panel">
+    <div class="lb-stage" id="lbStage"><img class="lb-img" id="lbImg" alt=""></div>
+    <div class="lb-bar">
+      <div class="lb-cap" id="lbCap"></div>
+      <button type="button" class="lb-btn" id="lbOut" aria-label="Zoom out">−</button>
+      <span class="lb-pct" id="lbPct">100%</span>
+      <button type="button" class="lb-btn" id="lbIn" aria-label="Zoom in">+</button>
+      <button type="button" class="lb-btn" id="lbReset" aria-label="Reset zoom">Reset</button>
+      <button type="button" class="lb-btn" id="lbClose" aria-label="Close image viewer">✕</button>
+      <a class="lb-buy" id="lbBuy" href="#" target="_blank" rel="sponsored noopener" hidden>Buy</a>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var lb=document.getElementById('lightbox'),stage=document.getElementById('lbStage'),
+      img=document.getElementById('lbImg'),cap=document.getElementById('lbCap'),
+      pct=document.getElementById('lbPct'),buy=document.getElementById('lbBuy');
+  var scale=1,tx=0,ty=0,lastFocus=null,pointers={},pinchD=0,dragged=false;
+  function apply(){img.style.transform='translate('+tx+'px,'+ty+'px) scale('+scale+')';pct.textContent=Math.round(scale*100)+'%';}
+  function clamp(){var r=stage.getBoundingClientRect(),mx=Math.max(0,(img.clientWidth*scale-r.width)/2+40),my=Math.max(0,(img.clientHeight*scale-r.height)/2+40);tx=Math.max(-mx,Math.min(mx,tx));ty=Math.max(-my,Math.min(my,ty));}
+  function setScale(v){scale=Math.max(1,Math.min(5,v));if(scale===1){tx=0;ty=0;}clamp();apply();}
+  function open(el){var im=el.querySelector('img');if(!im)return;lastFocus=el;img.src=im.currentSrc||im.src;img.alt=im.alt||'';cap.textContent=el.dataset.caption||im.alt||'';
+    if(el.dataset.buy){buy.href=el.dataset.buy;buy.textContent=el.dataset.buyLabel||'Buy';buy.hidden=false;}else{buy.hidden=true;buy.removeAttribute('href');}
+    scale=1;tx=0;ty=0;apply();lb.hidden=false;requestAnimationFrame(function(){lb.classList.add('open');});document.body.classList.add('lb-lock');document.getElementById('lbClose').focus();}
+  function close(){lb.classList.remove('open');lb.hidden=true;document.body.classList.remove('lb-lock');img.removeAttribute('src');if(lastFocus)lastFocus.focus();}
+  document.addEventListener('click',function(e){var el=e.target.closest('[data-zoom]');if(el&&!lb.contains(el)){e.preventDefault();open(el);}});
+  document.addEventListener('keydown',function(e){
+    if(lb.hidden){var el=e.target.closest&&e.target.closest('[data-zoom]');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(el);}return;}
+    if(e.key==='Escape')close();else if(e.key==='+'||e.key==='=')setScale(scale*1.3);else if(e.key==='-')setScale(scale/1.3);else if(e.key==='0')setScale(1);});
+  document.getElementById('lbClose').addEventListener('click',close);
+  document.getElementById('lbIn').addEventListener('click',function(){setScale(scale*1.35);});
+  document.getElementById('lbOut').addEventListener('click',function(){setScale(scale/1.35);});
+  document.getElementById('lbReset').addEventListener('click',function(){setScale(1);});
+  lb.addEventListener('click',function(e){if(e.target===lb&&!dragged)close();dragged=false;});
+  stage.addEventListener('wheel',function(e){e.preventDefault();setScale(scale*(e.deltaY<0?1.15:1/1.15));},{passive:false});
+  stage.addEventListener('dblclick',function(){setScale(scale>1?1:2.5);});
+  stage.addEventListener('pointerdown',function(e){try{stage.setPointerCapture(e.pointerId);}catch(_){}pointers[e.pointerId]={x:e.clientX,y:e.clientY};var ids=Object.keys(pointers);if(ids.length===2){var a=pointers[ids[0]],b=pointers[ids[1]];pinchD=Math.hypot(a.x-b.x,a.y-b.y);}});
+  stage.addEventListener('pointermove',function(e){if(!pointers[e.pointerId])return;var prev=pointers[e.pointerId];pointers[e.pointerId]={x:e.clientX,y:e.clientY};var ids=Object.keys(pointers);
+    if(ids.length===2){var a=pointers[ids[0]],b=pointers[ids[1]],d=Math.hypot(a.x-b.x,a.y-b.y);if(pinchD)setScale(scale*d/pinchD);pinchD=d;dragged=true;}
+    else if(ids.length===1&&scale>1){tx+=e.clientX-prev.x;ty+=e.clientY-prev.y;if(Math.abs(e.clientX-prev.x)+Math.abs(e.clientY-prev.y)>2)dragged=true;clamp();apply();}});
+  function up(e){delete pointers[e.pointerId];if(Object.keys(pointers).length<2)pinchD=0;setTimeout(function(){dragged=false;},50);}
+  stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+  window.__lbState=function(){return{open:!lb.hidden,scale:scale,tx:tx,ty:ty,src:img.getAttribute('src'),buy:buy.hidden?null:buy.href};};
 })();
 </script>
 </body>
