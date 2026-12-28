@@ -1,6 +1,146 @@
 {
   "deals": [
     {
+      "id": "2026-12-28-vishudh-magenta-embroidered-kurta-set",
+      "name": "Vishudh Magenta Floral Embroidered Mandarin Collar Kurta With Trousers & Dupatta",
+      "brand": "Vishudh",
+      "store": "Myntra",
+      "category": "Ethnic wear",
+      "price": 875,
+      "mrp": 5149,
+      "discount": 83,
+      "rating": "4.2 (605)",
+      "image": "images/deals-2026-12-28-vishudh-magenta-embroidered-kurta-set.jpg",
+      "buy": "https://myntr.it/yJiU3zv",
+      "added": "2026-12-28"
+    },
+    {
+      "id": "2026-12-28-zouk-bidri-kaise-jute-tote-bag",
+      "name": "ZOUK Bidri Kaise Ethnic Motifs Jute Oversized Shopper Tote Bag",
+      "brand": "ZOUK",
+      "store": "Myntra",
+      "category": "Bags",
+      "price": 949,
+      "mrp": 4140,
+      "discount": 77,
+      "rating": "4.6 (12.3k)",
+      "image": "images/deals-2026-12-28-zouk-bidri-kaise-jute-tote-bag.jpg",
+      "buy": "https://myntr.it/la17vkd",
+      "added": "2026-12-28"
+    },
+    {
+      "id": "2026-12-28-roadster-men-checked-knitted-pullover",
+      "name": "The Roadster Lifestyle Co Men Off White Checked Knitted Patterned Pullover",
+      "brand": "The Roadster Lifestyle Co",
+      "store": "Myntra",
+      "category": "Winter wear",
+      "price": 560,
+      "mrp": 1999,
+      "discount": 72,
+      "rating": "4.2 (14.8k)",
+      "image": "images/deals-2026-12-28-roadster-men-checked-knitted-pullover.jpg",
+      "buy": "https://myntr.it/WtLrEJt",
+      "added": "2026-12-28"
+    },
+    {
+      "id": "2026-12-28-szn-red-floral-silk-sharara-set",
+      "name": "SZN Floral Embroidered Thread Work Pure Silk Kurta With Sharara & With Dupatta",
+      "brand": "SZN",
+      "store": "Myntra",
+      "category": "Ethnic wear",
+      "price": 954,
+      "mrp": 2469,
+      "discount": 61,
+      "rating": "4.4 (6.3k)",
+      "image": "images/deals-2026-12-28-szn-red-floral-silk-sharara-set.jpg",
+      "buy": "https://myntr.it/x1fNqH8",
+      "added": "2026-12-28"
+    },
+    {
+      "id": "2026-12-28-maadwara-maroon-velvet-kurta-trousers",
+      "name": "Maadwara Geometric Yoke Design Mandarin Collar Sequinned Velvet Straight Kurta & Trousers",
+      "brand": "Maadwara",
+      "store": "Myntra",
+      "category": "Ethnic wear",
+      "price": 725,
+      "mrp": 2099,
+      "discount": 65,
+      "rating": "4.1 (1k)",
+      "image": "images/deals-2026-12-28-maadwara-maroon-velvet-kurta-trousers.jpg",
+      "buy": "https://myntr.it/Qu2Avdo",
+      "added": "2026-12-28"
+    },
+    {
+      "id": "2026-12-28-rio-women-tote-bag-double-handles-black",
+      "name": "RIO Women Tote Bag with Double Handles (Black)",
+      "brand": "RIO",
+      "store": "AJIO",
+      "category": "Bags",
+      "price": 570,
+      "mrp": 1899,
+      "discount": 70,
+      "rating": "4.4 (110)",
+      "image": "images/deals-2026-12-28-rio-women-tote-bag-double-handles-black.jpg",
+      "buy": "https://ajiio.in/5BnjNM4",
+      "added": "2026-12-28"
+    },
+    {
+      "id": "2026-12-28-fig-women-floral-print-top-brown",
+      "name": "FIG Women Floral Print Regular Fit Top (Brown)",
+      "brand": "FIG",
+      "store": "AJIO",
+      "category": "Tops",
+      "price": 217,
+      "mrp": 699,
+      "discount": 69,
+      "rating": "4.1 (246)",
+      "image": "images/deals-2026-12-28-fig-women-floral-print-top-brown.jpg",
+      "buy": "https://ajiio.in/3qd7ZVf",
+      "added": "2026-12-28"
+    },
+    {
+      "id": "2026-12-28-campus-women-terra-running-shoes-mauve",
+      "name": "Campus Women TERRA Sports Running Shoes (Mauve)",
+      "brand": "Campus",
+      "store": "AJIO",
+      "category": "Sneakers",
+      "price": 980,
+      "mrp": 1999,
+      "discount": 51,
+      "rating": "4.3 (157)",
+      "image": "images/deals-2026-12-28-campus-women-terra-running-shoes-mauve.jpg",
+      "buy": "https://ajiio.in/ikgOl39",
+      "added": "2026-12-28"
+    },
+    {
+      "id": "2026-12-28-avaasa-floral-kurta-pants-set-ltpurple",
+      "name": "AVAASA MIX N' MATCH Women Floral Print Straight Kurta & Pants Set (Lt. Purple)",
+      "brand": "AVAASA MIX N' MATCH",
+      "store": "AJIO",
+      "category": "Ethnic wear",
+      "price": 509,
+      "mrp": 999,
+      "discount": 49,
+      "rating": "4.0 (205)",
+      "image": "images/deals-2026-12-28-avaasa-floral-kurta-pants-set-ltpurple.jpg",
+      "buy": "https://ajiio.in/3EXSbez",
+      "added": "2026-12-28"
+    },
+    {
+      "id": "2026-12-28-rio-women-cable-knit-cardigan-ltbrown",
+      "name": "RIO Women Cable-Knit Regular Fit Cardigan (Lt. Brown)",
+      "brand": "RIO",
+      "store": "AJIO",
+      "category": "Winter wear",
+      "price": 662,
+      "mrp": 1299,
+      "discount": 49,
+      "rating": "4.0 (253)",
+      "image": "images/deals-2026-12-28-rio-women-cable-knit-cardigan-ltbrown.jpg",
+      "buy": "https://ajiio.in/nk8ka23",
+      "added": "2026-12-28"
+    },
+    {
       "id": "2026-12-26-joker-witch-black-watch",
       "name": "JOKER & WITCH Unisex Black Analogue Watch",
       "brand": "JOKER & WITCH",
@@ -3946,5 +4086,5 @@
       "added": "2026-12-27"
     }
   ],
-  "updated": "2026-12-27"
+  "updated": "2026-12-28"
 }
