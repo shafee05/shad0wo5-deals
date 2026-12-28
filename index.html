@@ -881,6 +881,34 @@
   .combo-zoom svg{width:20px;height:20px;pointer-events:none}
   @media(max-width:1024px){.combo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:680px){.combo-grid .combo-card{flex-basis:92%}}
+  /* Motion preview (28 Dec 2026): MotionSites staggered blur-rise +
+     count-up, reference-motion state-change combo assembly.
+     GSAP-equivalent easing, no library: power3.out / back.out(1.4). */
+  .hero{animation:none}
+  .hero>div:first-child>*{animation:clay-rise .85s cubic-bezier(.215,.61,.355,1) both}
+  .hero p{animation-delay:.12s!important}
+  .hero-stats .stat{animation:clay-pop .7s cubic-bezier(.34,1.4,.64,1) both}
+  .hero-stats .stat:nth-child(2){animation-delay:.18s}
+  .hero-stats .stat:nth-child(3){animation-delay:.28s}
+  @keyframes clay-rise{from{opacity:0;transform:translateY(22px);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+  @keyframes clay-pop{from{opacity:0;transform:translateY(16px) scale(.94)}to{opacity:1;transform:none}}
+  .motion-ready .top-card,.motion-ready .combo-card{opacity:0;transform:translateY(26px) scale(.985)}
+  .motion-ready .top-card.in,.motion-ready .combo-card.in{opacity:1;transform:none;transition:opacity .75s cubic-bezier(.215,.61,.355,1),transform .75s cubic-bezier(.215,.61,.355,1),box-shadow .28s}
+  .motion-ready .top-card.in:hover,.motion-ready .combo-card.in:hover{transform:translateY(-4px);transition-delay:0s}
+  .motion-ready .combo-card .combo-img:first-child{transform:translateX(-16px) rotate(-1.4deg)}
+  .motion-ready .combo-card .combo-img:last-child{transform:translateX(16px) rotate(1.4deg)}
+  .motion-ready .combo-card .combo-hero{transform:scale(.955)}
+  .motion-ready .combo-card .combo-plus{transform:scale(0) rotate(-90deg)}
+  .motion-ready .combo-card .combo-total{opacity:0;transform:translateY(10px)}
+  .motion-ready .combo-card.in .combo-img,.motion-ready .combo-card.in .combo-hero{transform:none;transition:transform .8s cubic-bezier(.215,.61,.355,1) .12s}
+  .motion-ready .combo-card.in .combo-plus{transform:none;transition:transform .55s cubic-bezier(.34,1.4,.64,1) .42s}
+  .motion-ready .combo-card.in .combo-total{opacity:1;transform:none;transition:opacity .6s cubic-bezier(.215,.61,.355,1) .55s,transform .6s cubic-bezier(.215,.61,.355,1) .55s}
+  .motion-ready .card .off,.motion-ready .combo-img .off{transform:scale(.6);opacity:0}
+  .motion-ready .in .off{transform:none;opacity:1;transition:transform .5s cubic-bezier(.34,1.4,.64,1) .38s,opacity .3s ease .38s}
+  .top-card .img::after,.combo-img::after,.combo-hero::after{content:"";position:absolute;inset:-20% auto -20% -70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,244,214,.38),transparent);transform:skewX(-18deg);pointer-events:none;z-index:2}
+  .top-card:hover .img::after,.top-card:focus-within .img::after,.combo-card:hover .combo-img::after,.combo-card:hover .combo-hero::after{animation:clay-sheen .9s cubic-bezier(.215,.61,.355,1)}
+  @keyframes clay-sheen{to{left:125%}}
+  @media(prefers-reduced-motion:reduce){.hero>div:first-child>*,.hero-stats .stat{animation:none!important}.motion-ready .top-card,.motion-ready .combo-card,.motion-ready .combo-card .combo-img,.motion-ready .combo-card .combo-hero,.motion-ready .combo-card .combo-plus,.motion-ready .combo-card .combo-total,.motion-ready .card .off,.motion-ready .combo-img .off{opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body>
@@ -1804,6 +1832,37 @@ fetch("deals.json?t=" + Date.now(), { cache: "no-store" })
 })();
 </script>
 
+<script>
+(function(){
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function countUp(el,target,prefix){
+    if(!el||!isFinite(target))return;
+    if(reduced){el.textContent=prefix+target.toLocaleString('en-IN');return;}
+    var start=null,dur=950;
+    function frame(ts){if(!start)start=ts;var t=Math.min(1,(ts-start)/dur),e=1-Math.pow(1-t,3);
+      el.textContent=prefix+Math.round(target*e).toLocaleString('en-IN');
+      if(t<1)requestAnimationFrame(frame);}
+    requestAnimationFrame(frame);
+  }
+  var pc=document.getElementById('productCount'),counted=false;
+  if(pc){new MutationObserver(function(){var n=parseInt(pc.textContent.replace(/[^0-9]/g,''),10);
+    if(!counted&&n>0){counted=true;countUp(pc,n,'');}}).observe(pc,{childList:true,characterData:true,subtree:true});}
+  if(reduced||!('IntersectionObserver' in window))return;
+  document.documentElement.classList.add('motion-ready');
+  var io=new IntersectionObserver(function(entries){entries.forEach(function(en){
+    if(!en.isIntersecting)return;var card=en.target;io.unobserve(card);
+    requestAnimationFrame(function(){card.classList.add('in');
+      var total=card.querySelector('.combo-total b');
+      if(total){var n=parseInt(total.textContent.replace(/[^0-9]/g,''),10);
+        setTimeout(function(){countUp(total,n,'₹');},520);}
+    });});},{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+  function watch(root){root.querySelectorAll('.top-card,.combo-card').forEach(function(card,i){
+    if(card.dataset.motion)return;card.dataset.motion='1';
+    card.style.transitionDelay=((i%5)*70)+'ms';io.observe(card);});}
+  watch(document);
+  new MutationObserver(function(){watch(document);}).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 <div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Product image viewer" hidden>
   <div class="lb-panel">
     <div class="lb-stage" id="lbStage"><img class="lb-img" id="lbImg" alt=""></div>
