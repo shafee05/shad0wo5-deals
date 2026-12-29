@@ -1,6 +1,146 @@
 {
   "deals": [
     {
+      "id": "2026-12-29-roadster-women-fleece-hooded-front-open-sweatshirt",
+      "name": "The Roadster Lifestyle Co Women Fleece Hooded Front Open Sweatshirt (Black)",
+      "brand": "The Roadster Lifestyle Co",
+      "store": "Myntra",
+      "category": "Winter wear",
+      "price": 592,
+      "mrp": 1999,
+      "discount": 70,
+      "rating": "4.2 (93.8k)",
+      "image": "images/deals-2026-12-29-roadster-women-fleece-hooded-front-open-sweatshirt.jpg",
+      "buy": "https://myntr.it/FQbaQ43",
+      "added": "2026-12-29"
+    },
+    {
+      "id": "2026-12-29-highlander-men-black-hooded-oversized-sweatshirt",
+      "name": "HIGHLANDER Men Black Hooded Oversized Sweatshirt",
+      "brand": "HIGHLANDER",
+      "store": "Myntra",
+      "category": "Winter wear",
+      "price": 659,
+      "mrp": 2199,
+      "discount": 70,
+      "rating": "4.2 (8.9k)",
+      "image": "images/deals-2026-12-29-highlander-men-black-hooded-oversized-sweatshirt.jpg",
+      "buy": "https://myntr.it/ndbys9N",
+      "added": "2026-12-29"
+    },
+    {
+      "id": "2026-12-29-decathlon-women-black-solid-thermal-top",
+      "name": "Decathlon Women Black Solid Thermal Top",
+      "brand": "Decathlon",
+      "store": "Myntra",
+      "category": "Winter wear",
+      "price": 499,
+      "mrp": 999,
+      "discount": 50,
+      "rating": "4.5 (5.8k)",
+      "image": "images/deals-2026-12-29-decathlon-women-black-solid-thermal-top.jpg",
+      "buy": "https://myntr.it/XF4sz56",
+      "added": "2026-12-29"
+    },
+    {
+      "id": "2026-12-29-sangria-men-tribal-print-pure-cotton-kurta",
+      "name": "Sangria Men Tribal Print Pure Cotton Kurta",
+      "brand": "Sangria",
+      "store": "Myntra",
+      "category": "Ethnic wear",
+      "price": 786,
+      "mrp": 1699,
+      "discount": 53,
+      "rating": "4.2 (398)",
+      "image": "images/deals-2026-12-29-sangria-men-tribal-print-pure-cotton-kurta.jpg",
+      "buy": "https://myntr.it/Z5jVqiR",
+      "added": "2026-12-29"
+    },
+    {
+      "id": "2026-12-29-himalaya-dark-spot-clearing-turmeric-combo",
+      "name": "Himalaya Dark Spot Clearing Turmeric Skin Care Combo 100ml + 100g + 30ml",
+      "brand": "Himalaya",
+      "store": "Myntra",
+      "category": "Beauty & skincare",
+      "price": 352,
+      "mrp": 1008,
+      "discount": 65,
+      "rating": "4.7 (628)",
+      "image": "images/deals-2026-12-29-himalaya-dark-spot-clearing-turmeric-combo.jpg",
+      "buy": "https://myntr.it/vwxWO4y",
+      "added": "2026-12-29"
+    },
+    {
+      "id": "2026-12-29-nyrika-women-embroidered-kurta-set-teal",
+      "name": "Nyrika Women Embroidered Straight Kurta Set with Dupatta (Teal)",
+      "brand": "Nyrika",
+      "store": "AJIO",
+      "category": "Ethnic wear",
+      "price": 675,
+      "mrp": 2699,
+      "discount": 75,
+      "rating": "4.5 (113)",
+      "image": "images/deals-2026-12-29-nyrika-women-embroidered-kurta-set-teal.jpg",
+      "buy": "https://ajiio.in/jmc58uA",
+      "added": "2026-12-29"
+    },
+    {
+      "id": "2026-12-29-avaasa-women-patterned-sling-bag-blue",
+      "name": "AVAASA Women Patterned Sling Bag with Adjustable Strap (Blue)",
+      "brand": "AVAASA",
+      "store": "AJIO",
+      "category": "Bags",
+      "price": 270,
+      "mrp": 899,
+      "discount": 70,
+      "rating": "4.6 (125)",
+      "image": "images/deals-2026-12-29-avaasa-women-patterned-sling-bag-blue.jpg",
+      "buy": "https://ajiio.in/7Hl096p",
+      "added": "2026-12-29"
+    },
+    {
+      "id": "2026-12-29-rio-women-polka-dot-shirt-dress-olive",
+      "name": "RIO Women Polka-Dot Shirt Dress (Olive)",
+      "brand": "RIO",
+      "store": "AJIO",
+      "category": "Dresses",
+      "price": 248,
+      "mrp": 799,
+      "discount": 69,
+      "rating": "4.2 (112)",
+      "image": "images/deals-2026-12-29-rio-women-polka-dot-shirt-dress-olive.jpg",
+      "buy": "https://ajiio.in/VDZR5ux",
+      "added": "2026-12-29"
+    },
+    {
+      "id": "2026-12-29-campus-abacus-men-running-shoes-blue",
+      "name": "Campus ABACUS Men Lace-Up Running Shoes (Blue)",
+      "brand": "Campus",
+      "store": "AJIO",
+      "category": "Sneakers",
+      "price": 1172,
+      "mrp": 2299,
+      "discount": 49,
+      "rating": "4.1 (389)",
+      "image": "images/deals-2026-12-29-campus-abacus-men-running-shoes-blue.jpg",
+      "buy": "https://ajiio.in/7Uz51jr",
+      "added": "2026-12-29"
+    },
+    {
+      "id": "2026-12-29-rio-women-ribbed-turtleneck-sweater-stone",
+      "name": "RIO Women Ribbed Turtleneck Sweater (Stone)",
+      "brand": "RIO",
+      "store": "AJIO",
+      "category": "Winter wear",
+      "price": 662,
+      "mrp": 1299,
+      "discount": 49,
+      "rating": "4.1 (43)",
+      "image": "images/deals-2026-12-29-rio-women-ribbed-turtleneck-sweater-stone.jpg",
+      "buy": "https://ajiio.in/tkHhdZP",
+      "added": "2026-12-29"
+    },
+    {
       "id": "2026-12-28-vishudh-magenta-embroidered-kurta-set",
       "name": "Vishudh Magenta Floral Embroidered Mandarin Collar Kurta With Trousers & Dupatta",
       "brand": "Vishudh",
@@ -4086,5 +4226,5 @@
       "added": "2026-12-27"
     }
   ],
-  "updated": "2026-12-28"
+  "updated": "2026-12-29"
 }
