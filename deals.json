@@ -1,6 +1,146 @@
 {
   "deals": [
     {
+      "id": "2026-12-30-pinacolada-women-maroon-solid-puffer-jacket",
+      "name": "PINACOLADA Women Maroon Solid Puffer Jacket",
+      "brand": "PINACOLADA",
+      "store": "Myntra",
+      "category": "Winter wear",
+      "price": 489,
+      "mrp": 3499,
+      "discount": 86,
+      "rating": "4.0 (1.1k)",
+      "image": "images/deals-2026-12-30-pinacolada-women-maroon-solid-puffer-jacket.jpg",
+      "buy": "https://myntr.it/mqx2RLv",
+      "added": "2026-12-30"
+    },
+    {
+      "id": "2026-12-30-gosriki-women-printed-regular-kurta-with-palazzos-red",
+      "name": "GoSriKi Women Printed Regular Kurta with Palazzos (Red)",
+      "brand": "GoSriKi",
+      "store": "Myntra",
+      "category": "Ethnic wear",
+      "price": 661,
+      "mrp": 3197,
+      "discount": 79,
+      "rating": "4.2 (21.8k)",
+      "image": "images/deals-2026-12-30-gosriki-women-printed-regular-kurta-with-palazzos-red.jpg",
+      "buy": "https://myntr.it/ZrHDAzB",
+      "added": "2026-12-30"
+    },
+    {
+      "id": "2026-12-30-mamaearth-set-of-2-cocoa-rich-body-lotion-400ml",
+      "name": "Mamaearth Set of 2 Cocoa Rich Moisturizing Body Lotion with Vitamin E 400ml Each",
+      "brand": "Mamaearth",
+      "store": "Myntra",
+      "category": "Beauty & skincare",
+      "price": 469,
+      "mrp": 938,
+      "discount": 50,
+      "rating": "4.5 (23k)",
+      "image": "images/deals-2026-12-30-mamaearth-set-of-2-cocoa-rich-body-lotion-400ml.jpg",
+      "buy": "https://myntr.it/Kn4mUya",
+      "added": "2026-12-30"
+    },
+    {
+      "id": "2026-12-30-joker-witch-women-grey-gold-analogue-watch-amww325",
+      "name": "JOKER & WITCH Women Grey & Gold Toned Analogue Watch AMWW325",
+      "brand": "JOKER & WITCH",
+      "store": "Myntra",
+      "category": "Watches",
+      "price": 700,
+      "mrp": 3499,
+      "discount": 80,
+      "rating": "4.1 (8.1k)",
+      "image": "images/deals-2026-12-30-joker-witch-women-grey-gold-analogue-watch-amww325.jpg",
+      "buy": "https://myntr.it/feW22N6",
+      "added": "2026-12-30"
+    },
+    {
+      "id": "2026-12-30-roadster-women-canvas-casual-sneakers-red",
+      "name": "The Roadster Lifestyle Co Women Canvas Casual Sneakers (Red)",
+      "brand": "The Roadster Lifestyle Co",
+      "store": "Myntra",
+      "category": "Sneakers",
+      "price": 962,
+      "mrp": 3999,
+      "discount": 76,
+      "rating": "4.3 (2.6k)",
+      "image": "images/deals-2026-12-30-roadster-women-canvas-casual-sneakers-red.jpg",
+      "buy": "https://myntr.it/zi5o0JE",
+      "added": "2026-12-30"
+    },
+    {
+      "id": "2026-12-30-campus-dunk-men-lace-up-running-shoes-navy",
+      "name": "Campus DUNK Men Lace-Up Running Shoes (Navy)",
+      "brand": "Campus",
+      "store": "AJIO",
+      "category": "Sneakers",
+      "price": 1000,
+      "mrp": 1999,
+      "discount": 50,
+      "rating": "4.2 (1.5k)",
+      "image": "images/deals-2026-12-30-campus-dunk-men-lace-up-running-shoes-navy.jpg",
+      "buy": "https://ajiio.in/DQSDrWl",
+      "added": "2026-12-30"
+    },
+    {
+      "id": "2026-12-30-fig-women-tote-bag-double-strap-brown",
+      "name": "FIG Women Tote Bag with Double Strap (Brown)",
+      "brand": "FIG",
+      "store": "AJIO",
+      "category": "Bags",
+      "price": 570,
+      "mrp": 1899,
+      "discount": 70,
+      "rating": "4.4 (36)",
+      "image": "images/deals-2026-12-30-fig-women-tote-bag-double-strap-brown.jpg",
+      "buy": "https://ajiio.in/kYml2vd",
+      "added": "2026-12-30"
+    },
+    {
+      "id": "2026-12-30-bella-vita-organic-luxury-date-woman-eau-de-parfum",
+      "name": "Bella Vita Organic Luxury Date Woman Eau De Parfum 100ml",
+      "brand": "Bella Vita Organic",
+      "store": "AJIO",
+      "category": "Beauty & skincare",
+      "price": 569,
+      "mrp": 999,
+      "discount": 43,
+      "rating": "4.3 (52)",
+      "image": "images/deals-2026-12-30-bella-vita-organic-luxury-date-woman-eau-de-parfum.jpg",
+      "buy": "https://ajiio.in/pIALx2d",
+      "added": "2026-12-30"
+    },
+    {
+      "id": "2026-12-30-mamaearth-ubtan-detan-face-pack-turmeric-saffron-200g",
+      "name": "Mamaearth Ubtan Detan Face Pack with Turmeric and Saffron 200g",
+      "brand": "Mamaearth",
+      "store": "AJIO",
+      "category": "Beauty & skincare",
+      "price": 349,
+      "mrp": 499,
+      "discount": 30,
+      "rating": "4.4 (49)",
+      "image": "images/deals-2026-12-30-mamaearth-ubtan-detan-face-pack-turmeric-saffron-200g.jpg",
+      "buy": "https://ajiio.in/rqePQ4z",
+      "added": "2026-12-30"
+    },
+    {
+      "id": "2026-12-30-fig-women-tote-bag-detachable-strap-white",
+      "name": "FIG Women Tote Bag with Detachable Strap (White)",
+      "brand": "FIG",
+      "store": "AJIO",
+      "category": "Bags",
+      "price": 630,
+      "mrp": 2099,
+      "discount": 70,
+      "rating": "4.2 (62)",
+      "image": "images/deals-2026-12-30-fig-women-tote-bag-detachable-strap-white.jpg",
+      "buy": "https://ajiio.in/iTYI0pe",
+      "added": "2026-12-30"
+    },
+    {
       "id": "2026-12-29-roadster-women-fleece-hooded-front-open-sweatshirt",
       "name": "The Roadster Lifestyle Co Women Fleece Hooded Front Open Sweatshirt (Black)",
       "brand": "The Roadster Lifestyle Co",
@@ -4226,5 +4366,5 @@
       "added": "2026-12-27"
     }
   ],
-  "updated": "2026-12-29"
+  "updated": "2026-12-30"
 }
